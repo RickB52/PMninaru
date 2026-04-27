@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM PATH — Lộ trình Project Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --gray-100: #e8e8e3;
+    --gray-400: #9a9a95;
+    --gray-600: #5a5a55;
+    --accent: #c8ff00;
+    --accent-blue: #4F46E5;
+    --accent-cyan: #06B6D4;
+    --font-main: 'Inter', 'Noto Sans JP', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-main);
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NAV ─────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 40px;
+    mix-blend-mode: normal;
+  }
+  nav.dark-bg { background: transparent; }
+  .nav-logo {
+    font-size: 14px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--white);
+    text-decoration: none; display: flex; align-items: center; gap: 10px;
+  }
+  .logo-by {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--accent); background: rgba(200,255,0,0.1);
+    padding: 2px 8px; border-radius: 99px; text-transform: none;
+    border: 1px solid rgba(200,255,0,0.25);
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: rgba(245,245,240,0.7);
+    text-decoration: none; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-lang {
+    display: flex; gap: 8px;
+  }
+  .lang-btn {
+    font-size: 12px; font-weight: 600; padding: 6px 12px;
+    border: 1px solid rgba(245,245,240,0.3); border-radius: 999px;
+    background: transparent; color: rgba(245,245,240,0.7);
+    cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.08em;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--white); color: var(--black);
+    border-color: var(--white);
+  }
+
+  /* ── HERO ────────────────────────────────────── */
+  .hero {
+    background: var(--black);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 40px 60px;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-size: clamp(56px, 8vw, 110px);
+    font-weight: 900; line-height: 0.92;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    margin-bottom: 40px;
+  }
+  .hero-title span {
+    display: block; color: var(--accent);
+    font-style: italic;
+  }
+  .hero-desc {
+    font-size: 15px; line-height: 1.7;
+    color: var(--gray-400); max-width: 360px;
+    margin-bottom: 48px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--accent); color: var(--black);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 16px 32px; border-radius: 999px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(200,255,0,0.3);
+  }
+  .hero-cta svg { width: 16px; height: 16px; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-right-content {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 120px 40px 60px;
+  }
+  .hero-big-number {
+    font-size: clamp(140px, 18vw, 240px);
+    font-weight: 900; line-height: 1;
+    color: rgba(255,255,255,0.06);
+    letter-spacing: -0.05em;
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .hero-cert-list {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; gap: 16px; width: 100%;
+  }
+  .cert-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+    backdrop-filter: blur(10px);
+    transition: background 0.3s;
+  }
+  .cert-card:hover { background: rgba(255,255,255,0.1); }
+  .cert-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .cert-dot.green { background: #10B981; }
+  .cert-dot.blue { background: #4F46E5; }
+  .cert-dot.orange { background: #F59E0B; }
+  .cert-dot.purple { background: #8B5CF6; }
+  .cert-name {
+    font-size: 14px; font-weight: 700; color: var(--white);
+    letter-spacing: 0.05em;
+  }
+  .cert-desc {
+    font-size: 12px; color: var(--gray-400); margin-top: 2px;
+  }
+  .cert-level {
+    margin-left: auto; font-size: 11px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .cert-level.beginner { background: rgba(16,185,129,0.15); color: #10B981; }
+  .cert-level.advanced { background: rgba(79,70,229,0.15); color: #818CF8; }
+
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--gray-600); z-index: 10;
+  }
+  .hero-scroll span { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gray-600), transparent);
+    animation: scrollDown 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollDown {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  /* ── STATEMENT SECTION ──────────────────────── */
+  .statement-section {
+    background: var(--black);
+    padding: 180px 40px;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .statement-text {
+    font-size: clamp(52px, 9vw, 130px);
+    font-weight: 900; line-height: 1.0;
+    letter-spacing: -0.04em; color: var(--white);
+    position: relative; z-index: 2;
+  }
+  .statement-text em {
+    color: var(--accent); font-style: italic;
+  }
+  .statement-sub {
+    margin-top: 32px;
+    font-size: 15px; color: var(--gray-600);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── MARQUEE ─────────────────────────────────── */
+  .marquee-section {
+    background: var(--accent); overflow: hidden;
+    padding: 18px 0; border-top: 1px solid rgba(0,0,0,0.1);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--black);
+    padding: 0 40px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .marquee-item::after {
+    content: '✦'; font-size: 10px; opacity: 0.5;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── ABOUT VISUAL BLOCKS ────────────────────── */
+  .img-block { position: relative; overflow: hidden; }
+  .img-block::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .img-block:hover::before { opacity: 1; }
+
+  .vblock-1 {
+    background: linear-gradient(145deg, #1a0533 0%, #2d0a5e 50%, #4F46E5 100%);
+    flex-direction: column; gap: 12px; padding: 32px;
+    align-items: flex-start; justify-content: flex-end;
+  }
+  .vblock-1 .vb-big {
+    font-size: 72px; font-weight: 900; color: white;
+    line-height: 1; letter-spacing: -0.04em;
+  }
+  .vblock-1 .vb-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+  }
+  .vblock-1 .vb-bar {
+    width: 40px; height: 3px; background: var(--accent);
+    border-radius: 2px; margin-bottom: 8px;
+  }
+
+  .vblock-2 {
+    background: var(--accent); align-items: flex-start;
+    justify-content: space-between; flex-direction: column;
+    padding: 24px;
+  }
+  .vblock-2 .vb-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(0,0,0,0.5);
+  }
+  .vblock-2 .vb-main {
+    font-size: 48px; font-weight: 900; line-height: 1;
+    letter-spacing: -0.04em; color: var(--black);
+  }
+
+  .vblock-3 {
+    background: linear-gradient(135deg, #0a3d4a 0%, #06B6D4 100%);
+    align-items: flex-start; justify-content: space-between;
+    flex-direction: column; padding: 24px;
+  }
+  .vblock-3 .vb-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+  }
+  .vblock-3 .vb-path {
+    display: flex; flex-direction: column; gap: 6px; width: 100%;
+  }
+  .vb-step {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .vb-step-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: white; flex-shrink: 0;
+  }
+  .vb-step-line {
+    width: 1px; height: 14px; background: rgba(255,255,255,0.3);
+    margin-left: 3px;
+  }
+  .vb-step span {
+    font-size: 11px; font-weight: 600; color: white; letter-spacing: 0.05em;
+  }
+
+  /* ── ABOUT SECTION ───────────────────────────── */
+  .about-section {
+    background: var(--black);
+    padding: 120px 40px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gray-600);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .about-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gray-600);
+  }
+  .about-title {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white); letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .about-title em { color: var(--accent); font-style: normal; }
+  .about-text {
+    font-size: 16px; line-height: 1.8;
+    color: var(--gray-400); margin-bottom: 40px;
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .stat-item { padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; }
+  .stat-number {
+    font-size: 42px; font-weight: 900; color: var(--white);
+    letter-spacing: -0.03em; line-height: 1;
+  }
+  .stat-number span { color: var(--accent); }
+  .stat-label { font-size: 13px; color: var(--gray-600); margin-top: 8px; line-height: 1.4; }
+
+  .about-right { position: relative; }
+  .about-image-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 12px;
+  }
+  .img-block {
+    border-radius: 12px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .img-block:nth-child(1) {
+    grid-row: span 2;
+    background: linear-gradient(135deg, #4F46E5, #7C3AED);
+    color: white; flex-direction: column; gap: 8px;
+    font-size: 48px;
+  }
+  .img-block:nth-child(1) p { font-size: 13px; font-weight: 500; opacity: 0.7; }
+  .img-block:nth-child(2) { background: #c8ff00; color: #0a0a0a; font-size: 40px; }
+  .img-block:nth-child(3) {
+    background: linear-gradient(135deg, #06B6D4, #0EA5E9);
+    color: white; font-size: 40px;
+  }
+
+  /* ── ROADMAP SECTION ─────────────────────────── */
+  .roadmap-section {
+    background: var(--white); padding: 120px 40px;
+  }
+  .section-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 80px;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--gray-600);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gray-600);
+  }
+  .section-title {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 900; line-height: 0.95;
+    letter-spacing: -0.04em; color: var(--black);
+  }
+  .section-title em { font-style: italic; color: var(--accent-blue); }
+  .section-count {
+    font-size: 72px; font-weight: 900; color: var(--gray-100);
+    letter-spacing: -0.05em; line-height: 1;
+  }
+
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--black);
+    border: 2px solid var(--black);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .roadmap-card {
+    background: var(--white);
+    padding: 48px 40px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .roadmap-card:hover { background: var(--black); }
+  .roadmap-card:hover .rc-number,
+  .roadmap-card:hover .rc-title,
+  .roadmap-card:hover .rc-desc { color: var(--white); }
+  .roadmap-card:hover .rc-tags .tag { background: rgba(255,255,255,0.1); color: var(--gray-100); }
+
+  .rc-number {
+    font-size: 80px; font-weight: 900; line-height: 1;
+    color: var(--gray-100); letter-spacing: -0.05em;
+    margin-bottom: 24px; transition: color 0.3s;
+  }
+  .rc-phase {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; padding: 4px 10px;
+    border-radius: 999px; display: inline-block;
+    margin-bottom: 16px;
+  }
+  .phase-1 { background: rgba(16,185,129,0.12); color: #059669; }
+  .phase-2 { background: rgba(245,158,11,0.12); color: #D97706; }
+  .phase-3 { background: rgba(79,70,229,0.12); color: #4F46E5; }
+
+  .rc-title {
+    font-size: 22px; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--black); margin-bottom: 12px; line-height: 1.2;
+    transition: color 0.3s;
+  }
+  .rc-desc {
+    font-size: 14px; line-height: 1.7; color: var(--gray-600);
+    margin-bottom: 28px; transition: color 0.3s;
+  }
+  .rc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 6px 12px;
+    background: var(--gray-100); color: var(--gray-600);
+    border-radius: 999px; transition: all 0.3s;
+  }
+
+  /* ── CERTIFICATION SECTION ───────────────────── */
+  .cert-section {
+    background: var(--black);
+    padding: 120px 40px;
+  }
+  .cert-section .section-label { color: var(--gray-600); }
+  .cert-section .section-title { color: var(--white); }
+  .cert-section .section-count { color: rgba(255,255,255,0.06); }
+
+  .cert-list-big {
+    margin-top: 64px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .cert-item-big {
+    display: grid;
+    grid-template-columns: 60px 1fr auto auto;
+    align-items: center; gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s; cursor: pointer;
+    text-decoration: none;
+  }
+  .cert-item-big:hover { padding-left: 16px; }
+  .cert-item-big:hover .cib-name { color: var(--accent); }
+
+  .cib-index {
+    font-size: 13px; font-weight: 600; color: var(--gray-600);
+    letter-spacing: 0.1em;
+  }
+  .cib-name {
+    font-size: clamp(20px, 3vw, 32px); font-weight: 800;
+    color: var(--white); letter-spacing: -0.02em;
+    transition: color 0.3s;
+  }
+  .cib-name small {
+    display: block; font-size: 13px; font-weight: 400;
+    color: var(--gray-400); margin-top: 4px; letter-spacing: 0;
+  }
+  .cib-badge {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 8px 16px;
+    border-radius: 999px;
+  }
+  .badge-start { background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3); }
+  .badge-mid { background: rgba(245,158,11,0.15); color: #F59E0B; border: 1px solid rgba(245,158,11,0.3); }
+  .badge-goal { background: rgba(79,70,229,0.15); color: #818CF8; border: 1px solid rgba(79,70,229,0.3); }
+  .badge-agile { background: rgba(6,182,212,0.15); color: #06B6D4; border: 1px solid rgba(6,182,212,0.3); }
+
+  .cib-arrow {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray-400); transition: all 0.3s;
+    flex-shrink: 0;
+  }
+  .cert-item-big:hover .cib-arrow {
+    background: var(--accent); border-color: var(--accent);
+    color: var(--black); transform: rotate(45deg);
+  }
+
+  /* ── MODULES GRID ────────────────────────────── */
+  .modules-section {
+    background: var(--white); padding: 120px 40px;
+  }
+  .modules-masonry {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 120px;
+    gap: 12px; margin-top: 64px;
+  }
+  .module-block {
+    border-radius: 16px; padding: 28px;
+    display: flex; flex-direction: column;
+    justify-content: space-between; overflow: hidden;
+    position: relative; cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .module-block:hover { transform: scale(0.98); }
+
+  .module-block.tall { grid-row: span 2; }
+  .module-block.wide { grid-column: span 2; }
+  .module-block.tall-wide { grid-row: span 2; grid-column: span 2; }
+
+  .mb-dark { background: var(--black); }
+  .mb-accent { background: var(--accent); }
+  .mb-blue { background: #4F46E5; }
+  .mb-cyan { background: #06B6D4; }
+  .mb-light { background: var(--gray-100); }
+  .mb-green { background: #10B981; }
+  .mb-purple { background: #7C3AED; }
+  .mb-orange { background: #F59E0B; }
+
+  .mb-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; opacity: 0.6;
+  }
+  .mb-dark .mb-label, .mb-blue .mb-label, .mb-cyan .mb-label,
+  .mb-green .mb-label, .mb-purple .mb-label { color: white; }
+  .mb-accent .mb-label, .mb-light .mb-label, .mb-orange .mb-label { color: var(--black); }
+
+  .mb-title {
+    font-size: clamp(16px, 2vw, 24px); font-weight: 800;
+    line-height: 1.2; letter-spacing: -0.02em;
+  }
+  .mb-dark .mb-title, .mb-blue .mb-title, .mb-cyan .mb-title,
+  .mb-green .mb-title, .mb-purple .mb-title { color: white; }
+  .mb-accent .mb-title, .mb-light .mb-title, .mb-orange .mb-title { color: var(--black); }
+
+  .mb-big-title {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900; line-height: 1; letter-spacing: -0.04em;
+  }
+  .mb-icon {
+    font-size: 32px; margin-bottom: 8px;
+  }
+
+  /* ── CTA SECTION ─────────────────────────────── */
+  .cta-section {
+    background: var(--black);
+    padding: 160px 40px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(80px, 15vw, 200px);
+    font-weight: 900; color: rgba(255,255,255,0.03);
+    letter-spacing: -0.05em; white-space: nowrap;
+    pointer-events: none; line-height: 1;
+  }
+  .cta-tag {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 24px;
+  }
+  .cta-title {
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900; line-height: 0.95;
+    color: var(--white); letter-spacing: -0.04em;
+    margin-bottom: 24px; position: relative; z-index: 2;
+  }
+  .cta-title span { color: var(--accent); font-style: italic; }
+  .cta-subtitle {
+    font-size: 18px; color: var(--gray-400);
+    max-width: 480px; margin: 0 auto 56px; line-height: 1.7;
+    position: relative; z-index: 2;
+  }
+  .cta-buttons {
+    display: flex; gap: 16px; justify-content: center;
+    flex-wrap: wrap; position: relative; z-index: 2;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--black);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 18px 36px; border-radius: 999px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,255,0,0.3);
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--white);
+    font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 18px 36px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.05); }
+
+  /* ── FOOTER ──────────────────────────────────── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 64px 40px 48px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-size: 28px; font-weight: 900; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--white);
+    display: block; margin-bottom: 32px;
+  }
+  .footer-links {
+    display: flex; gap: 32px; justify-content: center;
+    margin-bottom: 32px;
+  }
+  .footer-links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--gray-600); text-decoration: none;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-text {
+    font-size: 12px; color: rgba(90,90,85,0.6);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── LANGUAGE TOGGLE ─────────────────────────── */
+  [data-ja], [data-en] { display: none; }
+  body.lang-ja [data-vi], body.lang-ja [data-en] { display: none; }
+  body.lang-ja [data-ja] { display: block; }
+  body.lang-ja span[data-vi], body.lang-ja span[data-en] { display: none; }
+  body.lang-ja span[data-ja] { display: inline; }
+  body.lang-en [data-vi], body.lang-en [data-ja] { display: none; }
+  body.lang-en [data-en] { display: block; }
+  body.lang-en span[data-vi], body.lang-en span[data-ja] { display: none; }
+  body.lang-en span[data-en] { display: inline; }
+
+  /* ── SCROLL REVEAL ───────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.delay-1 { transition-delay: 0.1s; }
+  .reveal.delay-2 { transition-delay: 0.2s; }
+  .reveal.delay-3 { transition-delay: 0.3s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { min-height: 50vh; }
+    .about-section { grid-template-columns: 1fr; gap: 60px; }
+    .roadmap-grid { grid-template-columns: 1fr; }
+    .modules-masonry { grid-template-columns: repeat(2, 1fr); }
+    .module-block.wide, .module-block.tall-wide { grid-column: span 2; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero-left { padding: 100px 20px 48px; }
+    .about-section { padding: 80px 20px; }
+    .statement-section { padding: 100px 20px; }
+    .roadmap-section, .cert-section, .modules-section, .cta-section { padding: 80px 20px; }
+    footer { padding: 48px 20px 32px; }
+    .footer-links { flex-wrap: wrap; gap: 20px; }
+    .modules-masonry { grid-template-columns: 1fr 1fr; }
+    .cert-item-big { grid-template-columns: 40px 1fr; gap: 16px; }
+    .cib-badge, .cib-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="dark-bg">
+  <a href="#" class="nav-logo">PM Path <span class="logo-by">by DynhNC5</span></a>
+  <ul class="nav-links">
+    <li><a href="#roadmap"><span data-vi>Lộ trình</span><span data-ja>ロードマップ</span><span data-en>Roadmap</span></a></li>
+    <li><a href="#certifications"><span data-vi>Chứng chỉ</span><span data-ja>資格</span><span data-en>Certifications</span></a></li>
+    <li><a href="#modules"><span data-vi>Bài học</span><span data-ja>レッスン</span><span data-en>Lessons</span></a></li>
+  </ul>
+  <div class="nav-lang">
+    <button class="lang-btn active" data-lang="vi" onclick="setLang('vi')">VI</button>
+    <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">JP</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span data-vi>✦ Lộ trình Project Manager</span>
+      <span data-ja>✦ プロジェクトマネージャーへの道</span>
+      <span data-en>✦ Project Manager Roadmap</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-vi>Trở thành</span>
+      <span data-ja>なれる</span>
+      <span data-en>Become a</span>
+      <span>PM</span>
+      <span data-vi>Chuyên nghiệp</span>
+      <span data-ja>プロへ</span>
+      <span data-en>Professional</span>
+    </h1>
+    <p class="hero-desc" data-vi>
+      Từ comtor đến Project Manager — một lộ trình học tập rõ ràng, được thiết kế riêng cho người Việt. Bắt đầu từ nền tảng, tiến tới chứng chỉ PMP quốc tế.
+    </p>
+    <p class="hero-desc" data-ja>
+      コムターからプロジェクトマネージャーへ — ベトナム人のために設計された明確な学習ロードマップ。基礎から始めて、国際的なPMP資格を目指します。
+    </p>
+    <p class="hero-desc" data-en>
+      From interpreter to Project Manager — a clear learning roadmap designed for Vietnamese learners. Start from the foundation and work toward the international PMP certification.
+    </p>
+    <a href="#roadmap" class="hero-cta">
+      <span data-vi>Bắt đầu ngay</span>
+      <span data-ja>今すぐ始める</span>
+      <span data-en>Get Started</span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 8h10M9 4l4 4-4 4"/>
+      </svg>
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-content">
+      <div class="hero-big-number">PMP</div>
+      <div class="hero-cert-list">
+        <a href="certifications/capm.html" class="cert-card" style="text-decoration:none;color:inherit;cursor:pointer;">
+          <div class="cert-dot green"></div>
+          <div>
+            <div class="cert-name">CAPM</div>
+            <div class="cert-desc" data-vi>Bước khởi đầu lý tưởng</div>
+            <div class="cert-desc" data-ja>理想的なスタート地点</div>
+            <div class="cert-desc" data-en>Ideal starting point</div>
+          </div>
+          <div class="cert-level beginner" data-vi>Bắt đầu</div>
+          <div class="cert-level beginner" data-ja>初級</div>
+          <div class="cert-level beginner" data-en>Start</div>
+        </a>
+        <a href="certifications/psm.html" class="cert-card" style="text-decoration:none;color:inherit;cursor:pointer;">
+          <div class="cert-dot blue"></div>
+          <div>
+            <div class="cert-name">PSM I — Scrum Master</div>
+            <div class="cert-desc" data-vi>Agile & Scrum Framework</div>
+            <div class="cert-desc" data-ja>アジャイル＆スクラム</div>
+            <div class="cert-desc" data-en>Agile & Scrum Framework</div>
+          </div>
+          <div class="cert-level beginner" data-vi>Song song</div>
+          <div class="cert-level beginner" data-ja>並行学習</div>
+          <div class="cert-level beginner" data-en>Parallel</div>
+        </a>
+        <div class="cert-card" style="opacity:0.5;cursor:default;pointer-events:none">
+          <div class="cert-dot" style="background:#4285F4"></div>
+          <div>
+            <div class="cert-name">Google PM</div>
+            <div class="cert-desc" data-vi>Chứng chỉ PM của Google — Coursera</div>
+            <div class="cert-desc" data-ja>GoogleのPM資格 — Coursera</div>
+            <div class="cert-desc" data-en>Google PM Certificate — Coursera</div>
+          </div>
+          <div class="cert-level" style="background:rgba(66,133,244,0.15);color:#4285F4;border-color:rgba(66,133,244,0.3)" data-vi>Sắp ra mắt</div>
+          <div class="cert-level" style="background:rgba(66,133,244,0.15);color:#4285F4;border-color:rgba(66,133,244,0.3)" data-ja>近日公開</div>
+          <div class="cert-level" style="background:rgba(66,133,244,0.15);color:#4285F4;border-color:rgba(66,133,244,0.3)" data-en>Coming Soon</div>
+        </div>
+        <a href="certifications/pmp.html" class="cert-card" style="text-decoration:none;color:inherit">
+          <div class="cert-dot orange"></div>
+          <div>
+            <div class="cert-name">PMP</div>
+            <div class="cert-desc" data-vi>Mục tiêu cuối cùng — đẳng cấp thế giới</div>
+            <div class="cert-desc" data-ja>最終目標 — 世界水準</div>
+            <div class="cert-desc" data-en>The ultimate PM credential</div>
+          </div>
+          <div class="cert-level advanced" data-vi>Đích đến</div>
+          <div class="cert-level advanced" data-ja>最終目標</div>
+          <div class="cert-level advanced" data-en>Final Goal</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span data-vi>Khám phá</span>
+    <span data-ja>探索する</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">Project Management</div>
+    <div class="marquee-item">PMBOK Guide</div>
+    <div class="marquee-item">PMP Certification</div>
+    <div class="marquee-item">Agile & Scrum</div>
+    <div class="marquee-item">Lộ trình PM</div>
+    <div class="marquee-item">プロジェクト管理</div>
+    <div class="marquee-item">Risk Management</div>
+    <div class="marquee-item">Stakeholder</div>
+    <div class="marquee-item">Project Management</div>
+    <div class="marquee-item">PMBOK Guide</div>
+    <div class="marquee-item">PMP Certification</div>
+    <div class="marquee-item">Agile & Scrum</div>
+    <div class="marquee-item">Lộ trình PM</div>
+    <div class="marquee-item">プロジェクト管理</div>
+    <div class="marquee-item">Risk Management</div>
+    <div class="marquee-item">Stakeholder</div>
+  </div>
+</div>
+
+<!-- STATEMENT -->
+<section class="statement-section">
+  <p class="statement-text reveal" data-vi>Học PM.<br><em>Thành công</em><br>theo cách của bạn.</p>
+  <p class="statement-text reveal" data-ja>PMを学ぶ。<br><em>あなたらしく</em><br>成功しよう。</p>
+  <p class="statement-sub reveal delay-1" data-vi>Lộ trình song ngữ · Hoàn toàn miễn phí</p>
+  <p class="statement-sub reveal delay-1" data-ja>バイリンガルロードマップ · 完全無料</p>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+  <div class="about-left">
+    <div class="about-label reveal" data-vi>Tại sao PM Path.</div>
+    <div class="about-label reveal" data-ja>なぜ PM Path？</div>
+    <h2 class="about-title reveal delay-1" data-vi>Được xây dựng<br>cho <em>người Việt</em><br>muốn lên PM.</h2>
+    <h2 class="about-title reveal delay-1" data-ja>ベトナム人PM<br>志望者のための<br><em>学習サイト</em></h2>
+    <p class="about-text reveal delay-2" data-vi>
+      Phần lớn tài liệu PM đều bằng tiếng Anh — một rào cản lớn. PM Path tổng hợp kiến thức cốt lõi bằng tiếng Việt và tiếng Nhật, giúp bạn tập trung vào việc học thực sự thay vì dịch thuật.
+    </p>
+    <p class="about-text reveal delay-2" data-ja>
+      PM学習資料のほとんどは英語で書かれています — これは大きな障壁です。PM Pathはベトナム語と日本語で中核知識をまとめ、翻訳ではなく本質的な学習に集中できるようにします。
+    </p>
+    <div class="stat-grid reveal delay-3">
+      <div class="stat-item">
+        <div class="stat-number">3<span>+</span></div>
+        <div class="stat-label" data-vi>Chứng chỉ PM quốc tế được hướng dẫn</div>
+        <div class="stat-label" data-ja>国際PM資格をカバー</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">7<span>+</span></div>
+        <div class="stat-label" data-vi>Module học từ cơ bản đến nâng cao</div>
+        <div class="stat-label" data-ja>基礎から応用までのモジュール</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label" data-vi>Ngôn ngữ: Tiếng Việt & Tiếng Nhật</div>
+        <div class="stat-label" data-ja>言語：ベトナム語＆日本語</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">0<span>đ</span></div>
+        <div class="stat-label" data-vi>Chi phí học tập — hoàn toàn miễn phí</div>
+        <div class="stat-label" data-ja>学習費用 — 完全無料</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right reveal delay-2">
+    <div class="about-image-grid">
+      <div class="img-block vblock-1">
+        <div class="vb-bar"></div>
+        <div class="vb-big">PMP</div>
+        <div class="vb-label" data-vi>Mục tiêu cuối cùng</div>
+        <div class="vb-label" data-ja>最終目標</div>
+      </div>
+      <div class="img-block vblock-2">
+        <div class="vb-tag" data-vi>Song ngữ</div>
+        <div class="vb-tag" data-ja>バイリンガル</div>
+        <div class="vb-main">VI<br>JP</div>
+      </div>
+      <div class="img-block vblock-3">
+        <div class="vb-tag" data-vi>Lộ trình</div>
+        <div class="vb-tag" data-ja>ロードマップ</div>
+        <div class="vb-path">
+          <div class="vb-step">
+            <div class="vb-step-dot"></div>
+            <span>CAPM</span>
+          </div>
+          <div class="vb-step-line"></div>
+          <div class="vb-step">
+            <div class="vb-step-dot"></div>
+            <span>PSM I</span>
+          </div>
+          <div class="vb-step-line"></div>
+          <div class="vb-step">
+            <div class="vb-step-dot" style="background:var(--accent)"></div>
+            <span style="color:var(--accent)">PMP ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap-section" id="roadmap">
+  <div class="section-header">
+    <div>
+      <div class="section-label" data-vi>Lộ trình học tập</div>
+      <div class="section-label" data-ja>学習ロードマップ</div>
+      <h2 class="section-title" data-vi>Ba giai đoạn<br><em>chinh phục</em> PM</h2>
+      <h2 class="section-title" data-ja>PM制覇への<br><em>3つのステージ</em></h2>
+    </div>
+    <div class="section-count">03</div>
+  </div>
+
+  <div class="roadmap-grid">
+    <div class="roadmap-card">
+      <div class="rc-number">01</div>
+      <div class="rc-phase phase-1" data-vi>Khởi đầu</div>
+      <div class="rc-phase phase-1" data-ja>スタート</div>
+      <h3 class="rc-title" data-vi>Nền tảng Project Management</h3>
+      <h3 class="rc-title" data-ja>PM基礎知識</h3>
+      <p class="rc-desc" data-vi>Hiểu PM là gì, 5 nhóm quy trình PMBOK, 10 lĩnh vực kiến thức. Sự khác biệt giữa Waterfall và Agile.</p>
+      <p class="rc-desc" data-ja>PMとは何か、PMBOKの5つのプロセスグループ、10の知識エリアを理解。WaterfallとAgileの違い。</p>
+      <div class="rc-tags">
+        <span class="tag">PMBOK</span>
+        <span class="tag" data-vi>Quy trình</span>
+        <span class="tag" data-ja>プロセス</span>
+        <span class="tag">Waterfall</span>
+      </div>
+    </div>
+    <div class="roadmap-card">
+      <div class="rc-number">02</div>
+      <div class="rc-phase phase-2" data-vi>Nâng cao</div>
+      <div class="rc-phase phase-2" data-ja>中級</div>
+      <h3 class="rc-title" data-vi>Công cụ & Kỹ năng PM</h3>
+      <h3 class="rc-title" data-ja>PMツール＆スキル</h3>
+      <p class="rc-desc" data-vi>Thực hành với WBS, Gantt Chart, Risk Register, RACI Matrix. Agile Scrum, Kanban trong thực tế.</p>
+      <p class="rc-desc" data-ja>WBS、ガントチャート、リスク管理、RACIマトリクスを実践。現場でのアジャイルスクラム、カンバン。</p>
+      <div class="rc-tags">
+        <span class="tag">WBS</span>
+        <span class="tag">Scrum</span>
+        <span class="tag">Kanban</span>
+        <span class="tag">Risk</span>
+      </div>
+    </div>
+    <div class="roadmap-card">
+      <div class="rc-number">03</div>
+      <div class="rc-phase phase-3" data-vi>Chứng chỉ</div>
+      <div class="rc-phase phase-3" data-ja>資格取得</div>
+      <h3 class="rc-title" data-vi>Luyện thi & Đạt chứng chỉ PMP</h3>
+      <h3 class="rc-title" data-ja>PMP試験対策＆合格</h3>
+      <p class="rc-desc" data-vi>Chiến lược ôn thi PMP 180 câu, ngân hàng câu hỏi thực hành, mẹo làm bài thi theo format Predictive + Agile + Hybrid.</p>
+      <p class="rc-desc" data-ja>PMP 180問の試験対策、練習問題バンク、Predictive・Agile・Hybrid形式の試験テクニック。</p>
+      <div class="rc-tags">
+        <span class="tag">PMP Exam</span>
+        <span class="tag">180 Questions</span>
+        <span class="tag">Hybrid</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="cert-section" id="certifications">
+  <div class="section-header">
+    <div>
+      <div class="section-label" data-vi>Chứng chỉ mục tiêu</div>
+      <div class="section-label" data-ja>目標資格</div>
+      <h2 class="section-title" data-vi>Các chứng chỉ<br><em>PM quốc tế</em></h2>
+      <h2 class="section-title" data-ja>国際PM<br><em>資格一覧</em></h2>
+    </div>
+    <div class="section-count" style="color:rgba(255,255,255,0.06)">04</div>
+  </div>
+
+  <div class="cert-list-big">
+    <a href="certifications/capm.html" class="cert-item-big">
+      <div class="cib-index">01</div>
+      <div>
+        <div class="cib-name">CAPM
+          <small data-vi>Certified Associate in Project Management — Không cần kinh nghiệm PM</small>
+          <small data-ja>プロジェクト管理準専門家 — PM経験不要</small>
+          <small data-en>Certified Associate in Project Management — No PM experience needed</small>
+        </div>
+      </div>
+      <div class="cib-badge badge-start" data-vi>Bắt đầu</div>
+      <div class="cib-badge badge-start" data-ja>入門</div>
+      <div class="cib-badge badge-start" data-en>Beginner</div>
+      <div class="cib-arrow">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 12L12 2M12 2H4M12 2v8"/>
+        </svg>
+      </div>
+    </a>
+    <a href="certifications/psm.html" class="cert-item-big">
+      <div class="cib-index">02</div>
+      <div>
+        <div class="cib-name">PSM I — Professional Scrum Master
+          <small data-vi>Chứng chỉ Agile/Scrum cơ bản từ Scrum.org</small>
+          <small data-ja>Scrum.orgのアジャイル/スクラム基礎資格</small>
+          <small data-en>Entry-level Agile/Scrum cert from Scrum.org</small>
+        </div>
+      </div>
+      <div class="cib-badge badge-agile">Agile</div>
+      <div class="cib-arrow">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 12L12 2M12 2H4M12 2v8"/>
+        </svg>
+      </div>
+    </a>
+    <div class="cert-item-big" style="opacity:0.5;cursor:default;pointer-events:none">
+      <div class="cib-index">03</div>
+      <div>
+        <div class="cib-name">Google PM Certificate
+          <small data-vi>Khóa học PM của Google trên Coursera — beginner-friendly · Đang cập nhật</small>
+          <small data-ja>Coursera上のGoogleのPMコース — 初心者向け · 準備中</small>
+          <small data-en>Google PM course on Coursera — beginner-friendly · Coming soon</small>
+        </div>
+      </div>
+      <div class="cib-badge" style="background:rgba(66,133,244,0.15);color:#4285F4;border:1px solid rgba(66,133,244,0.3)" data-vi>Sắp ra mắt</div>
+      <div class="cib-badge" style="background:rgba(66,133,244,0.15);color:#4285F4;border:1px solid rgba(66,133,244,0.3)" data-ja>近日公開</div>
+      <div class="cib-badge" style="background:rgba(66,133,244,0.15);color:#4285F4;border:1px solid rgba(66,133,244,0.3)" data-en>Coming Soon</div>
+      <div class="cib-arrow" style="opacity:0.3">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 12L12 2M12 2H4M12 2v8"/>
+        </svg>
+      </div>
+    </div>
+    <a href="certifications/pmp.html" class="cert-item-big">
+      <div class="cib-index">04</div>
+      <div>
+        <div class="cib-name">PMP — Project Management Professional
+          <small data-vi>Chứng chỉ PM danh giá nhất thế giới từ PMI. Mục tiêu cuối cùng.</small>
+          <small data-ja>PMIが認定する世界最高峰のPM資格。最終目標。</small>
+        </div>
+      </div>
+      <div class="cib-badge badge-goal" data-vi>Đích đến</div>
+      <div class="cib-badge badge-goal" data-ja>最終目標</div>
+      <div class="cib-arrow">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 12L12 2M12 2H4M12 2v8"/>
+        </svg>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- MODULES GRID -->
+<section class="modules-section" id="modules">
+  <div>
+    <div class="section-label" data-vi>Nội dung học tập</div>
+    <div class="section-label" data-ja>学習コンテンツ</div>
+    <h2 class="section-title" data-vi>Bài học<br><em>theo chủ đề</em></h2>
+    <h2 class="section-title" data-ja>テーマ別<br><em>レッスン</em></h2>
+  </div>
+
+  <div class="modules-masonry">
+    <div class="module-block tall-wide mb-dark">
+      <div class="mb-icon">📐</div>
+      <div>
+        <div class="mb-label" data-vi>Module 1 · Nền tảng</div>
+        <div class="mb-label" data-ja>モジュール1 · 基礎</div>
+        <div class="mb-big-title" style="color:white" data-vi>PM là<br>gì?</div>
+        <div class="mb-big-title" style="color:white" data-ja>PMとは<br>何か？</div>
+      </div>
+    </div>
+    <div class="module-block mb-accent">
+      <div class="mb-label" data-vi>Module 2</div>
+      <div class="mb-label" data-ja>モジュール2</div>
+      <div class="mb-title" data-vi>PMBOK<br>Guide</div>
+      <div class="mb-title" data-ja>PMBOKガイド</div>
+    </div>
+    <div class="module-block mb-light">
+      <div class="mb-label" data-vi>Module 3</div>
+      <div class="mb-label" data-ja>モジュール3</div>
+      <div class="mb-title" data-vi>Kỹ năng<br>mềm PM</div>
+      <div class="mb-title" data-ja>PMソフトスキル</div>
+    </div>
+    <div class="module-block tall mb-blue">
+      <div class="mb-icon">🔄</div>
+      <div>
+        <div class="mb-label" data-vi>Module 4 · Agile</div>
+        <div class="mb-label" data-ja>モジュール4 · アジャイル</div>
+        <div class="mb-title" data-vi>Scrum &<br>Kanban<br>thực chiến</div>
+        <div class="mb-title" data-ja>スクラム&カンバン実践</div>
+      </div>
+    </div>
+    <div class="module-block mb-cyan">
+      <div class="mb-label" data-vi>Module 5</div>
+      <div class="mb-label" data-ja>モジュール5</div>
+      <div class="mb-title" data-vi>Công cụ<br>PM</div>
+      <div class="mb-title" data-ja>PMツール</div>
+    </div>
+    <div class="module-block mb-green">
+      <div class="mb-icon">🏆</div>
+      <div>
+        <div class="mb-label" data-vi>Module 6</div>
+        <div class="mb-label" data-ja>モジュール6</div>
+        <div class="mb-title" data-vi>Luyện thi<br>PMP</div>
+        <div class="mb-title" data-ja>PMP試験対策</div>
+      </div>
+    </div>
+    <div class="module-block wide mb-orange">
+      <div>
+        <div class="mb-label" data-vi>Module 7 · Bonus</div>
+        <div class="mb-label" data-ja>モジュール7 · ボーナス</div>
+        <div class="mb-title" data-vi>Quản lý rủi ro & Stakeholder nâng cao</div>
+        <div class="mb-title" data-ja>リスク管理 & ステークホルダー上級</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg-text">PMP</div>
+  <div class="cta-tag" data-vi>✦ Bắt đầu hành trình của bạn</div>
+  <div class="cta-tag" data-ja>✦ あなたの旅を始めよう</div>
+  <h2 class="cta-title" data-vi>Sẵn sàng trở<br>thành <span>PM</span>?</h2>
+  <h2 class="cta-title" data-ja><span>PM</span>になる<br>準備はできた？</h2>
+  <p class="cta-subtitle" data-vi>
+    Bắt đầu từ zero không có gì đáng ngại. Hàng nghìn PM thành công đã đi qua con đường này — và bạn có lợi thế từ kinh nghiệm comtor và tư duy phối hợp đa văn hóa.
+  </p>
+  <p class="cta-subtitle" data-ja>
+    ゼロから始めることを恐れないでください。何千人もの成功したPMがこの道を歩んできました — そしてあなたはコムターの経験と多文化連携の思考力という強みを持っています。
+  </p>
+  <div class="cta-buttons">
+    <a href="#roadmap" class="btn-primary">
+      <span data-vi>Xem lộ trình học</span>
+      <span data-ja>学習ロードマップを見る</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M2 12L12 2M12 2H4M12 2v8"/>
+      </svg>
+    </a>
+    <a href="#certifications" class="btn-secondary">
+      <span data-vi>Tìm hiểu chứng chỉ PMP</span>
+      <span data-ja>PMP資格について調べる</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">PM Path</span>
+  <div class="footer-links">
+    <a href="#roadmap" data-vi>Lộ trình</a>
+    <a href="#roadmap" data-ja>ロードマップ</a>
+    <a href="#certifications" data-vi>Chứng chỉ</a>
+    <a href="#certifications" data-ja>資格</a>
+    <a href="#modules" data-vi>Bài học</a>
+    <a href="#modules" data-ja>レッスン</a>
+  </div>
+  <div class="footer-text" data-vi>© 2026 <a href="mailto:DynhNC5@gmail.com" style="color:var(--accent);text-decoration:none">DynhNC5@gmail.com</a> · PM Path — Được xây dựng cho người Việt muốn chinh phục PM</div>
+  <div class="footer-text" data-ja>© 2026 <a href="mailto:DynhNC5@gmail.com" style="color:var(--accent);text-decoration:none">DynhNC5@gmail.com</a> · PM Path — PMを目指すベトナム人のために</div>
+  <div class="footer-text" data-en>© 2026 <a href="mailto:DynhNC5@gmail.com" style="color:var(--accent);text-decoration:none">DynhNC5@gmail.com</a> · PM Path — Built for learners on the PM journey</div>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.classList.remove('lang-ja', 'lang-en');
+    if (lang !== 'vi') document.body.classList.add('lang-' + lang);
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    localStorage.setItem('pm-path-lang', lang);
+  }
+
+  const savedLang = localStorage.getItem('pm-path-lang') || 'vi';
+  setLang(savedLang);
+
+  // Nav color on scroll
+  const navEl = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 80;
+    navEl.style.background = scrolled ? 'rgba(10,10,10,0.95)' : 'transparent';
+    navEl.style.backdropFilter = scrolled ? 'blur(20px)' : 'none';
+    navEl.style.borderBottom = scrolled ? '1px solid rgba(255,255,255,0.06)' : 'none';
+    navEl.style.transition = 'all 0.3s';
+  });
+
+  // Add reveal class to section-level elements
+  const revealTargets = [
+    '.section-header', '.about-label', '.about-title', '.about-text',
+    '.stat-grid', '.roadmap-card', '.cert-item-big', '.module-block',
+    '.stat-item', '.cta-tag', '.cta-title', '.cta-subtitle', '.cta-buttons',
+    '.marquee-section'
+  ];
+  revealTargets.forEach(sel => {
+    document.querySelectorAll(sel).forEach((el, i) => {
+      if (!el.classList.contains('reveal')) {
+        el.classList.add('reveal');
+        if (i > 0 && i <= 3) el.classList.add(`delay-${i}`);
+      }
+    });
+  });
+
+  // Unified scroll reveal observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
