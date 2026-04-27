@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSM I — Professional Scrum Master · PM Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;--white:#f5f5f0;--gray-100:#e8e8e3;
+  --gray-400:#9a9a95;--gray-600:#5a5a55;
+  --accent:#c8ff00;--accent-blue:#4F46E5;--accent-cyan:#06B6D4;
+  --scrum:#F97316;
+  --font-main:'Inter','Noto Sans JP',sans-serif;
+  --ph1:#10B981;--ph2:#F59E0B;--ph3:#8B5CF6;
+}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{font-family:var(--font-main);background:var(--white);color:var(--black);overflow-x:hidden}
+[data-ja],[data-en]{display:none}
+body.lang-ja [data-vi],body.lang-ja [data-en]{display:none}
+body.lang-ja [data-ja]{display:block}
+body.lang-ja span[data-vi],body.lang-ja span[data-en]{display:none}
+body.lang-ja span[data-ja]{display:inline}
+body.lang-en [data-vi],body.lang-en [data-ja]{display:none}
+body.lang-en [data-en]{display:block}
+body.lang-en span[data-vi],body.lang-en span[data-ja]{display:none}
+body.lang-en span[data-en]{display:inline}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,10,10,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-left{display:flex;align-items:center;gap:20px}
+.nav-logo{font-size:14px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-by{font-size:10px;font-weight:500;letter-spacing:0.04em;color:var(--accent);background:rgba(200,255,0,0.1);padding:2px 8px;border-radius:99px;text-transform:none;border:1px solid rgba(200,255,0,0.25)}
+.nav-back{font-size:12px;color:var(--gray-400);text-decoration:none;letter-spacing:0.05em;transition:color .2s}
+.nav-back:hover{color:var(--white)}
+.nav-lang{display:flex;gap:6px}
+.lang-btn{font-size:11px;font-weight:600;padding:5px 11px;border:1px solid rgba(245,245,240,0.25);border-radius:999px;background:transparent;color:rgba(245,245,240,0.6);cursor:pointer;transition:all .2s;letter-spacing:.06em}
+.lang-btn.active,.lang-btn:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+.module-nav{position:sticky;top:57px;z-index:90;background:rgba(10,10,10,0.98);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.06);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+.module-nav::-webkit-scrollbar{display:none}
+.module-nav-item{display:flex;align-items:center;padding:13px 12px;font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--gray-600);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s}
+.module-nav-item:hover,.module-nav-item.active{color:var(--scrum);border-bottom-color:var(--scrum)}
+.psm-hero{background:var(--black);color:var(--white);min-height:56vh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px 80px 72px;position:relative;overflow:hidden}
+.hero-bg-txt{position:absolute;right:-20px;bottom:-30px;font-size:clamp(120px,18vw,260px);font-weight:900;color:rgba(249,115,22,0.05);letter-spacing:-0.05em;line-height:1;pointer-events:none;user-select:none}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--scrum);margin-bottom:20px}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--scrum)}
+.hero-h1{font-size:clamp(48px,8vw,100px);font-weight:900;line-height:.95;letter-spacing:-0.03em;color:var(--white);margin-bottom:24px}
+.hero-h1 em{color:var(--scrum);font-style:normal}
+.hero-sub{font-size:15px;line-height:1.75;color:var(--gray-400);max-width:580px;margin-bottom:48px}
+.hero-stats{display:flex;gap:48px;flex-wrap:wrap}
+.stat-item{display:flex;flex-direction:column;gap:4px}
+.stat-num{font-size:36px;font-weight:900;color:var(--white);letter-spacing:-0.02em;line-height:1}
+.stat-num span{color:var(--scrum)}
+.stat-lbl{font-size:11px;color:var(--gray-600);letter-spacing:.05em}
+.marquee-wrap{background:var(--scrum);overflow:hidden;padding:16px 0;border-top:1px solid rgba(0,0,0,.1)}
+.marquee-track{display:flex;gap:0;animation:marquee 28s linear infinite;white-space:nowrap}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--black);padding:0 36px;display:flex;align-items:center;gap:14px}
+.marquee-item::after{content:'✦';font-size:9px;opacity:.4}
+.snapshot-section{background:var(--white);padding:96px 80px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.snap-label{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--scrum);margin-bottom:16px;display:block}
+.snap-h2{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.1;letter-spacing:-0.02em;color:var(--black);margin-bottom:20px}
+.snap-desc{font-size:15px;line-height:1.8;color:var(--gray-600)}
+.snap-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.snap-box{background:var(--black);border-radius:14px;padding:28px}
+.snap-num{font-size:38px;font-weight:900;color:var(--white);letter-spacing:-0.02em;line-height:1}
+.snap-num span{color:var(--scrum)}
+.snap-lbl{font-size:12px;color:var(--gray-400);margin-top:6px;letter-spacing:.05em;line-height:1.4}
+.module-section{padding:96px 80px}
+.module-section.bg-dark{background:var(--black);color:var(--white)}
+.module-section.bg-light{background:var(--white);color:var(--black)}
+.mod-wrap{max-width:1200px;margin:0 auto}
+.mod-header{margin-bottom:56px}
+.mod-num{font-size:72px;font-weight:900;letter-spacing:-0.04em;line-height:1;opacity:.06;display:block;margin-bottom:-8px}
+.bg-dark .mod-num{color:var(--white)}.bg-light .mod-num{color:var(--black)}
+.mod-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.ph1{background:rgba(16,185,129,.15);color:var(--ph1)}
+.ph2{background:rgba(245,158,11,.15);color:var(--ph2)}
+.ph3{background:rgba(139,92,246,.15);color:var(--ph3)}
+.mod-title{font-size:clamp(26px,3.5vw,42px);font-weight:800;line-height:1.15;letter-spacing:-0.02em}
+.bg-dark .mod-title{color:var(--white)}.bg-light .mod-title{color:var(--black)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-bottom:44px}
+.theory-block{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:32px;backdrop-filter:blur(8px)}
+.bg-light .theory-block{background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.08)}
+.theory-block p{font-size:14px;line-height:1.85;margin-bottom:14px}
+.theory-block p:last-child{margin-bottom:0}
+.bg-dark .theory-block p{color:rgba(245,245,240,.75)}
+.bg-light .theory-block p{color:var(--gray-600)}
+.theory-block strong{font-weight:700}
+.bg-dark .theory-block strong{color:var(--scrum)}
+.bg-light .theory-block strong{color:var(--accent-blue)}
+.diagram-box{border-radius:16px;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bg-dark .diagram-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06)}
+.bg-light .diagram-box{background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.06)}
+.key-terms{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;align-items:center}
+.kt-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);margin-right:4px}
+.kt-pill{font-size:11px;font-weight:600;letter-spacing:.04em;padding:5px 14px;border-radius:99px}
+.bg-dark .kt-pill{background:rgba(249,115,22,.12);color:var(--scrum);border:1px solid rgba(249,115,22,.25)}
+.bg-light .kt-pill{background:rgba(79,70,229,.08);color:var(--accent-blue);border:1px solid rgba(79,70,229,.2)}
+.video-refs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;align-items:center}
+.vr-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-400);margin-right:4px}
+.vr-link{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:8px 16px;border-radius:99px;text-decoration:none;border:1px solid;transition:all .2s}
+.vr-vi{color:#ff6b6b;border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.08)}
+.vr-vi:hover{background:rgba(255,107,107,.16);border-color:rgba(255,107,107,.5)}
+.vr-jp{color:#ffb347;border-color:rgba(255,179,71,.3);background:rgba(255,179,71,.08)}
+.vr-jp:hover{background:rgba(255,179,71,.16);border-color:rgba(255,179,71,.5)}
+.vr-en{color:#4fc3f7;border-color:rgba(79,195,247,.3);background:rgba(79,195,247,.08)}
+.vr-en:hover{background:rgba(79,195,247,.16);border-color:rgba(79,195,247,.5)}
+.pq-card{border-radius:16px;padding:28px 32px;margin-top:8px}
+.bg-dark .pq-card{background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2)}
+.bg-light .pq-card{background:rgba(79,70,229,.05);border:1px solid rgba(79,70,229,.15)}
+.pq-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ph3);margin-bottom:14px}
+.pq-question{font-size:15px;font-weight:600;line-height:1.65;margin-bottom:20px}
+.bg-dark .pq-question{color:var(--white)}.bg-light .pq-question{color:var(--black)}
+.pq-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pq-opt{padding:13px 16px;border-radius:10px;font-size:13px;cursor:pointer;transition:all .2s;line-height:1.5;border:1px solid}
+.bg-dark .pq-opt{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:rgba(245,245,240,.8)}
+.bg-dark .pq-opt:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.bg-light .pq-opt{background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.1);color:var(--gray-600)}
+.bg-light .pq-opt:hover{background:rgba(0,0,0,.07)}
+.pq-card.answered .pq-opt{cursor:default;pointer-events:none}
+.pq-opt.correct{background:rgba(16,185,129,.15)!important;border-color:#10B981!important;color:#10B981!important}
+.pq-opt.wrong{background:rgba(239,68,68,.15)!important;border-color:#EF4444!important;color:#EF4444!important}
+.scrum-box{background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);border-radius:12px;padding:18px 22px;margin:12px 0;font-size:13px;line-height:1.8}
+.bg-dark .scrum-box{color:rgba(245,245,240,.8)}
+.bg-light .scrum-box{color:var(--gray-600)}
+.traps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.trap-card{background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);border-radius:12px;padding:18px}
+.trap-icon{font-size:22px;margin-bottom:8px}
+.trap-title{font-size:13px;font-weight:700;color:var(--scrum);margin-bottom:6px}
+.trap-desc{font-size:12px;line-height:1.6}
+.bg-dark .trap-desc{color:var(--gray-400)}.bg-light .trap-desc{color:var(--gray-600)}
+.study-plan{display:flex;gap:8px;margin:24px 0;flex-wrap:wrap}
+.week-box{flex:1;min-width:80px;border-radius:10px;padding:16px 10px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center}
+.week-n{font-size:10px;font-weight:700;letter-spacing:.1em;opacity:.6}
+.week-t{font-size:11px;font-weight:600;line-height:1.4}
+.cta-section{background:var(--scrum);padding:96px 80px;text-align:center}
+.cta-h2{font-size:clamp(32px,5vw,60px);font-weight:900;line-height:1.1;letter-spacing:-0.03em;color:var(--black);margin-bottom:20px}
+.cta-sub{font-size:16px;color:rgba(10,10,10,.6);margin-bottom:44px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7}
+.cta-btn{display:inline-flex;align-items:center;gap:12px;background:var(--black);color:var(--white);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:18px 36px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.3)}
+footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);padding:64px 40px 48px;text-align:center}
+.footer-logo{font-size:24px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--white);display:block;margin-bottom:6px}
+.footer-byline{font-size:12px;color:var(--accent);display:block;margin-bottom:32px;letter-spacing:.05em}
+.footer-links{display:flex;gap:32px;justify-content:center;margin-bottom:32px;flex-wrap:wrap}
+.footer-links a{font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--gray-600);text-decoration:none;text-transform:uppercase;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+.footer-copy{font-size:12px;color:rgba(90,90,85,.5);letter-spacing:.04em}
+.footer-copy a{color:var(--accent);text-decoration:none}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+/* ── aliases for M05–M13 new class names ── */
+.module-inner{max-width:1200px;margin:0 auto}
+.module-number{font-size:72px;font-weight:900;letter-spacing:-0.04em;line-height:1;opacity:.06;display:block;margin-bottom:-8px}
+.bg-dark .module-number{color:var(--white)}
+.bg-white .module-number{color:var(--black)}
+.module-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.module-h2{font-size:clamp(26px,3.5vw,42px);font-weight:800;line-height:1.15;letter-spacing:-0.02em;margin-bottom:32px}
+.bg-dark .module-h2{color:var(--white)}
+.bg-white .module-h2{color:var(--black)}
+.two-col-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-bottom:44px}
+.key-terms-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;align-items:center}
+.video-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;align-items:center}
+.video-link{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:7px 15px;border-radius:99px;text-decoration:none;border:1px solid;transition:all .2s}
+.bg-dark .video-link{color:var(--scrum);border-color:rgba(249,115,22,.3);background:rgba(249,115,22,.08)}
+.bg-dark .video-link:hover{background:rgba(249,115,22,.16);border-color:rgba(249,115,22,.5)}
+.bg-white .video-link{color:var(--accent-blue);border-color:rgba(79,70,229,.25);background:rgba(79,70,229,.06)}
+.bg-white .video-link:hover{background:rgba(79,70,229,.12);border-color:rgba(79,70,229,.4)}
+.pq-q{font-size:15px;font-weight:600;line-height:1.65;margin-bottom:20px}
+.bg-dark .pq-q{color:var(--white)}
+.bg-white .pq-q{color:var(--black)}
+/* bg-white = white bg sections (same role as bg-light) */
+.module-section.bg-white{background:var(--white);color:var(--black)}
+.bg-white .diagram-box{background:rgba(0,0,0,.03);border:1px solid rgba(0,0,0,.06)}
+.bg-white .theory-block{background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.08)}
+.bg-white .theory-block p{color:var(--gray-600)}
+.bg-white .theory-block strong{color:var(--accent-blue)}
+.bg-white .kt-pill{background:rgba(79,70,229,.08);color:var(--accent-blue);border:1px solid rgba(79,70,229,.2)}
+.bg-white .pq-card{background:rgba(79,70,229,.05);border:1px solid rgba(79,70,229,.15)}
+.bg-white .pq-opt{background:rgba(0,0,0,.03);border-color:rgba(0,0,0,.1);color:var(--gray-600)}
+.bg-white .pq-opt:hover{background:rgba(0,0,0,.07)}
+/* timeline (M13 study plan) */
+.timeline-bar{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.tl-step{display:flex;gap:16px;align-items:flex-start}
+.tl-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:13px;flex-shrink:0;margin-top:2px}
+.tl-text{font-size:13px;line-height:1.6;padding-top:4px}
+.bg-dark .tl-text{color:rgba(245,245,240,.75)}
+.bg-white .tl-text{color:var(--gray-600)}
+/* trap cards (M13) */
+.trap-num{font-size:22px;font-weight:900;opacity:.18;line-height:1;margin-bottom:6px}
+.bg-dark .trap-num{color:var(--white)}
+.trap-body{font-size:12px;line-height:1.6}
+.bg-dark .trap-body{color:var(--gray-400)}
+@media(max-width:1024px){
+  .snapshot-section{grid-template-columns:1fr;gap:56px}
+  .two-col,.two-col-grid{grid-template-columns:1fr;gap:32px}
+  .traps-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .psm-hero{padding:96px 20px 56px}
+  .snapshot-section,.module-section{padding:72px 20px}
+  .mod-num,.module-number{font-size:52px}
+  .pq-opts{grid-template-columns:1fr}
+  .traps-grid{grid-template-columns:1fr}
+  .study-plan,.timeline-bar{flex-direction:column}
+  .hero-stats{gap:24px}
+  .cta-section{padding:72px 20px}
+  footer{padding:48px 20px 32px}
+  .snap-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a href="../index.html" class="nav-logo">PM Path <span class="logo-by">by DynhNC5</span></a>
+    <a href="../index.html" class="nav-back">← <span data-vi>Trang chủ</span><span data-ja>ホーム</span><span data-en>Home</span></a>
+  </div>
+  <div class="nav-lang">
+    <button class="lang-btn active" data-lang="vi" onclick="setLang('vi')">VI</button>
+    <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">JP</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<div class="module-nav">
+  <a href="#m01" class="module-nav-item">M01 · Agile Mindset</a>
+  <a href="#m02" class="module-nav-item">M02 · Scrum Framework</a>
+  <a href="#m03" class="module-nav-item">M03 · Scrum Values</a>
+  <a href="#m04" class="module-nav-item">M04 · 3 Pillars</a>
+  <a href="#m05" class="module-nav-item">M05 · Product Owner</a>
+  <a href="#m06" class="module-nav-item">M06 · Scrum Master</a>
+  <a href="#m07" class="module-nav-item">M07 · Developers</a>
+  <a href="#m08" class="module-nav-item">M08 · Sprint Planning</a>
+  <a href="#m09" class="module-nav-item">M09 · Daily Scrum</a>
+  <a href="#m10" class="module-nav-item">M10 · Review &amp; Retro</a>
+  <a href="#m11" class="module-nav-item">M11 · Artifacts &amp; DoD</a>
+  <a href="#m12" class="module-nav-item">M12 · Kanban &amp; Scale</a>
+  <a href="#m13" class="module-nav-item">M13 · Exam Prep</a>
+</div>
+
+<section class="psm-hero">
+  <div class="hero-bg-txt">PSM I</div>
+  <div class="hero-badge reveal"><span class="badge-dot"></span> Scrum.org Certification</div>
+  <h1 class="hero-h1 reveal d1">
+    <span data-vi>Chinh phục <em>PSM I</em></span>
+    <span data-ja>PSM Iを<em>攻略する</em></span>
+    <span data-en>Master the <em>PSM I</em></span>
+  </h1>
+  <p class="hero-sub reveal d2">
+    <span data-vi>Từ Waterfall sang Agile — 13 module từ tư duy đến thực chiến Scrum, đầy đủ lý thuyết, minh họa và câu hỏi luyện thi PSM I.</span>
+    <span data-ja>ウォーターフォールからアジャイルへ — 思考から実践まで13モジュール、理論・図解・演習問題を完全網羅。</span>
+    <span data-en>From Waterfall to Agile — 13 modules from mindset to hands-on Scrum, with theory, visuals, and PSM I practice questions.</span>
+  </p>
+  <div class="hero-stats reveal d3">
+    <div class="stat-item">
+      <div class="stat-num">80<span>Q</span></div>
+      <div class="stat-lbl" data-vi>Câu hỏi thi</div>
+      <div class="stat-lbl" data-ja>試験問題数</div>
+      <div class="stat-lbl" data-en>Exam Questions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">60<span>m</span></div>
+      <div class="stat-lbl" data-vi>Thời gian thi</div>
+      <div class="stat-lbl" data-ja>試験時間</div>
+      <div class="stat-lbl" data-en>Exam Duration</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">85<span>%</span></div>
+      <div class="stat-lbl" data-vi>Điểm đạt</div>
+      <div class="stat-lbl" data-ja>合格スコア</div>
+      <div class="stat-lbl" data-en>Passing Score</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>$</span>150</div>
+      <div class="stat-lbl" data-vi>Lệ phí thi</div>
+      <div class="stat-lbl" data-ja>受験料</div>
+      <div class="stat-lbl" data-en>Exam Fee</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Sprint</div><div class="marquee-item">Scrum Guide</div>
+    <div class="marquee-item">Product Backlog</div><div class="marquee-item">Daily Scrum</div>
+    <div class="marquee-item">Empiricism</div><div class="marquee-item">Definition of Done</div>
+    <div class="marquee-item">Retrospective</div><div class="marquee-item">Increment</div>
+    <div class="marquee-item">Transparency</div><div class="marquee-item">Inspection</div>
+    <div class="marquee-item">Adaptation</div><div class="marquee-item">Velocity</div>
+    <div class="marquee-item">Refinement</div><div class="marquee-item">Sprint Goal</div>
+    <div class="marquee-item">Sprint</div><div class="marquee-item">Scrum Guide</div>
+    <div class="marquee-item">Product Backlog</div><div class="marquee-item">Daily Scrum</div>
+    <div class="marquee-item">Empiricism</div><div class="marquee-item">Definition of Done</div>
+    <div class="marquee-item">Retrospective</div><div class="marquee-item">Increment</div>
+    <div class="marquee-item">Transparency</div><div class="marquee-item">Inspection</div>
+    <div class="marquee-item">Adaptation</div><div class="marquee-item">Velocity</div>
+    <div class="marquee-item">Refinement</div><div class="marquee-item">Sprint Goal</div>
+  </div>
+</div>
+
+<section class="snapshot-section">
+  <div class="reveal">
+    <span class="snap-label">PSM I Exam Overview</span>
+    <h2 class="snap-h2">
+      <span data-vi>Tổng quan kỳ thi PSM I</span>
+      <span data-ja>PSM I試験の概要</span>
+      <span data-en>PSM I Exam Snapshot</span>
+    </h2>
+    <p class="snap-desc">
+      <span data-vi>PSM I (Professional Scrum Master I) là chứng chỉ Agile/Scrum cấp cơ bản từ Scrum.org. Không cần kinh nghiệm hay điều kiện tiên quyết — chỉ cần hiểu sâu Scrum Guide 2020. Tỷ lệ đạt 85% — cao hơn đa số chứng chỉ PM.</span>
+      <span data-ja>PSM I（Professional Scrum Master I）はScrum.orgが提供するアジャイル/スクラムの基礎資格です。前提条件は不要 — Scrum Guide 2020の深い理解が鍵。合格スコア85%は大多数のPM資格より高い基準です。</span>
+      <span data-en>PSM I (Professional Scrum Master I) is Scrum.org's entry-level Agile/Scrum certification. No prerequisites — deep knowledge of Scrum Guide 2020 is the key. The 85% passing threshold is higher than most PM certifications.</span>
+    </p>
+  </div>
+  <div class="snap-grid reveal d1">
+    <div class="snap-box">
+      <div class="snap-num">80<span>Q</span></div>
+      <div class="snap-lbl" data-vi>Câu trắc nghiệm + True/False</div>
+      <div class="snap-lbl" data-ja>選択式+True/False</div>
+      <div class="snap-lbl" data-en>MCQ + True/False questions</div>
+    </div>
+    <div class="snap-box">
+      <div class="snap-num">60<span>m</span></div>
+      <div class="snap-lbl" data-vi>Thời gian — 45 giây/câu</div>
+      <div class="snap-lbl" data-ja>時間制限 — 45秒/問</div>
+      <div class="snap-lbl" data-en>Time limit — 45 sec/question</div>
+    </div>
+    <div class="snap-box">
+      <div class="snap-num">85<span>%</span></div>
+      <div class="snap-lbl" data-vi>Điểm đạt (68/80 câu đúng)</div>
+      <div class="snap-lbl" data-ja>合格点（80問中68問正解）</div>
+      <div class="snap-lbl" data-en>Pass score (68 of 80 correct)</div>
+    </div>
+    <div class="snap-box">
+      <div class="snap-num">0</div>
+      <div class="snap-lbl" data-vi>Điều kiện tiên quyết</div>
+      <div class="snap-lbl" data-ja>受験前提条件</div>
+      <div class="snap-lbl" data-en>Prerequisites required</div>
+    </div>
+  </div>
+</section>
+
+<!-- M01 -->
+<section class="module-section bg-dark" id="m01">
+<div class="mod-wrap">
+  <div class="mod-header reveal">
+    <span class="mod-num">01</span>
+    <span class="mod-tag ph1" data-vi>Nền tảng</span><span class="mod-tag ph1" data-ja>基礎</span><span class="mod-tag ph1" data-en>Foundation</span>
+    <h2 class="mod-title"><span data-vi>Agile Mindset — Tư duy chuyển đổi</span><span data-ja>アジャイルマインドセット</span><span data-en>Agile Mindset &amp; Manifesto</span></h2>
+  </div>
+  <div class="two-col">
+    <div class="theory-block reveal">
+      <div data-vi>
+        <p><strong>Agile Manifesto (2001)</strong> đặt ra 4 giá trị cốt lõi: <strong>Cá nhân và tương tác</strong> hơn quy trình và công cụ · <strong>Phần mềm chạy được</strong> hơn tài liệu đầy đủ · <strong>Hợp tác khách hàng</strong> hơn đàm phán hợp đồng · <strong>Phản hồi thay đổi</strong> hơn theo đúng kế hoạch.</p>
+        <p><strong>Waterfall vs Agile:</strong> Waterfall lập kế hoạch đầy đủ trước rồi thực hiện theo trình tự — phù hợp khi yêu cầu ổn định. Agile chia nhỏ công việc thành vòng lặp ngắn (Sprint), liên tục học hỏi và điều chỉnh — phù hợp khi yêu cầu thay đổi thường xuyên.</p>
+        <p><strong>Empiricism (Chủ nghĩa kinh nghiệm)</strong> là nền tảng của Scrum: chỉ tin vào những gì quan sát được. Quyết định dựa trên bằng chứng thực tế, không dựa trên dự đoán lý thuyết.</p>
+      </div>
+      <div data-ja>
+        <p><strong>アジャイルマニフェスト（2001）</strong>の4つのコアバリュー：<strong>個人との対話</strong>をプロセスやツールより重視 · <strong>動くソフトウェア</strong>を包括的なドキュメントより重視 · <strong>顧客との協調</strong>を契約交渉より重視 · <strong>変化への対応</strong>を計画に従うことより重視。</p>
+        <p><strong>ウォーターフォール vs アジャイル：</strong>ウォーターフォールは事前に完全な計画を立て順次実行 — 要件が安定している場合に適切。アジャイルは短いイテレーション（スプリント）に分割し継続的に学習・調整 — 要件が頻繁に変化する場合に適切。</p>
+        <p><strong>経験主義（Empiricism）</strong>はスクラムの基盤：観察できる事実のみを信頼する。理論的予測ではなく実際の証拠に基づいて意思決定します。</p>
+      </div>
+      <div data-en>
+        <p>The <strong>Agile Manifesto (2001)</strong> established 4 core values: <strong>Individuals and interactions</strong> over processes and tools · <strong>Working software</strong> over comprehensive documentation · <strong>Customer collaboration</strong> over contract negotiation · <strong>Responding to change</strong> over following a plan.</p>
+        <p><strong>Waterfall vs Agile:</strong> Waterfall plans everything upfront then executes sequentially — suited for stable requirements. Agile breaks work into short loops (Sprints), continuously learning and adapting — suited for evolving requirements.</p>
+        <p><strong>Empiricism</strong> is Scrum's foundation: only trust what can be observed. Decisions are based on real evidence, not theoretical predictions.</p>
+      </div>
+    </div>
+    <div class="diagram-box reveal d1" style="padding:20px;flex-direction:column;gap:14px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-400);text-align:center">Waterfall vs Agile</div>
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%">
+        <div style="background:rgba(79,70,229,.1);border:1px solid rgba(79,70,229,.25);border-radius:12px;padding:14px">
+          <div style="font-size:12px;font-weight:700;color:#818CF8;margin-bottom:8px">Waterfall</div>
+          <div style="display:flex;gap:4px">
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-vi>Phân tích</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-vi>Thiết kế</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-vi>Lập trình</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-vi>Kiểm thử</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-vi>Triển khai</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-ja>分析</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-ja>設計</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-ja>開発</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-ja>テスト</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-ja>リリース</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-en>Analyze</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-en>Design</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-en>Code</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-en>Test</div>
+            <div style="flex:1;background:rgba(79,70,229,.2);border-radius:6px;padding:6px;text-align:center;font-size:10px;color:#818CF8" data-en>Deploy</div>
+          </div>
+          <div style="font-size:10px;color:rgba(130,130,200,.6);margin-top:6px" data-vi>→ Giá trị chỉ thấy ở cuối dự án</div>
+          <div style="font-size:10px;color:rgba(130,130,200,.6);margin-top:6px" data-ja>→ 価値はプロジェクト終了時のみ</div>
+          <div style="font-size:10px;color:rgba(130,130,200,.6);margin-top:6px" data-en>→ Value only visible at project end</div>
+        </div>
+        <div style="background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);border-radius:12px;padding:14px">
+          <div style="font-size:12px;font-weight:700;color:var(--scrum);margin-bottom:8px">Agile / Scrum</div>
+          <div style="display:flex;gap:4px">
+            <div style="flex:1;background:rgba(249,115,22,.2);border-radius:6px;padding:8px 4px;text-align:center;font-size:10px;color:var(--scrum);border:1px solid rgba(249,115,22,.3)">Sprint 1<br><span style="font-size:9px;opacity:.7">✓ Done</span></div>
+            <div style="flex:1;background:rgba(249,115,22,.2);border-radius:6px;padding:8px 4px;text-align:center;font-size:10px;color:var(--scrum);border:1px solid rgba(249,115,22,.3)">Sprint 2<br><span style="font-size:9px;opacity:.7">✓ Done</span></div>
+            <div style="flex:1;background:rgba(249,115,22,.2);border-radius:6px;padding:8px 4px;text-align:center;font-size:10px;color:var(--scrum);border:1px solid rgba(249,115,22,.3)">Sprint 3<br><span style="font-size:9px;opacity:.7">✓ Done</span></div>
+          </div>
+          <div style="font-size:10px;color:rgba(249,115,22,.7);margin-top:6px" data-vi>→ Giá trị giao sau mỗi Sprint (1–4 tuần)</div>
+          <div style="font-size:10px;color:rgba(249,115,22,.7);margin-top:6px" data-ja>→ 各スプリント後に価値を提供（1〜4週）</div>
+          <div style="font-size:10px;color:rgba(249,115,22,.7);margin-top:6px" data-en>→ Value delivered after each Sprint (1–4 wks)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="key-terms reveal">
+    <span class="kt-label">Key Terms</span>
+    <span class="kt-pill">Agile Manifesto</span><span class="kt-pill">Empiricism</span>
+    <span class="kt-pill">Iterative</span><span class="kt-pill">Incremental</span>
+    <span class="kt-pill">Lean Thinking</span><span class="kt-pill">12 Principles</span>
+  </div>
+  <div class="video-refs reveal">
+    <span class="vr-label">📺 Videos</span>
+    <a href="https://www.youtube.com/results?search_query=agile+mindset+scrum+la+gi+tieng+viet" target="_blank" rel="noopener" class="vr-link vr-vi">🇻🇳 Tiếng Việt</a>
+    <a href="https://www.youtube.com/results?search_query=アジャイルマニフェスト+スクラム+入門+解説" target="_blank" rel="noopener" class="vr-link vr-jp">🇯🇵 日本語</a>
+    <a href="https://www.youtube.com/results?search_query=agile+manifesto+values+principles+PSM+exam" target="_blank" rel="noopener" class="vr-link vr-en">🇬🇧 English</a>
+  </div>
+  <div class="pq-card reveal">
+    <div class="pq-label">🎯 Practice Question</div>
+    <div class="pq-question">
+      <div data-vi>Theo Agile Manifesto, điều nào được ưu tiên hơn?</div>
+      <div data-ja>アジャイルマニフェストによると、何が優先されるか？</div>
+      <div data-en>According to the Agile Manifesto, which is valued MORE?</div>
+    </div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. <span data-vi>Tài liệu đầy đủ</span><span data-ja>包括的なドキュメント</span><span data-en>Comprehensive documentation</span></div>
+      <div class="pq-opt" data-correct="true">B. <span data-vi>Phần mềm chạy được</span><span data-ja>動くソフトウェア</span><span data-en>Working software</span></div>
+      <div class="pq-opt" data-correct="false">C. <span data-vi>Đàm phán hợp đồng</span><span data-ja>契約交渉</span><span data-en>Contract negotiation</span></div>
+      <div class="pq-opt" data-correct="false">D. <span data-vi>Theo đúng kế hoạch</span><span data-ja>計画に従うこと</span><span data-en>Following a plan</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M02 -->
+<section class="module-section bg-light" id="m02">
+<div class="mod-wrap">
+  <div class="mod-header reveal">
+    <span class="mod-num">02</span>
+    <span class="mod-tag ph1" data-vi>Nền tảng</span><span class="mod-tag ph1" data-ja>基礎</span><span class="mod-tag ph1" data-en>Foundation</span>
+    <h2 class="mod-title"><span data-vi>Scrum Framework — Tổng quan</span><span data-ja>スクラムフレームワーク概要</span><span data-en>Scrum Framework Overview</span></h2>
+  </div>
+  <div class="two-col">
+    <div class="theory-block reveal">
+      <div data-vi>
+        <p><strong>Scrum</strong> là một framework nhẹ (lightweight) giúp các nhóm phát triển sản phẩm phức tạp thông qua các vòng lặp ngắn. Scrum không phải là phương pháp luận — nó là khung làm việc tối giản, còn lại tùy nhóm tự điền.</p>
+        <p><strong>Cấu trúc Scrum:</strong> 3 vai trò (<strong>Scrum Team</strong>) · 5 sự kiện (<strong>Scrum Events</strong>) · 3 artifact (<strong>Scrum Artifacts</strong>). Tất cả cùng hướng tới mục tiêu tối thượng: <strong>Increment</strong> có thể dùng được sau mỗi Sprint.</p>
+        <p><strong>Sprint</strong> là trái tim của Scrum — một vòng lặp cố định, tối đa <strong>4 tuần</strong>. Không thể kéo dài Sprint để "kịp tiến độ". Sprint chứa tất cả 5 sự kiện còn lại.</p>
+      </div>
+      <div data-ja>
+        <p><strong>スクラム</strong>は、複雑な製品開発を短いイテレーションで支援する軽量フレームワークです。スクラムはメソドロジーではなく、最小限のフレームワーク — 残りはチームが自ら埋めます。</p>
+        <p><strong>スクラムの構造：</strong>3つの役割（<strong>スクラムチーム</strong>）· 5つのイベント（<strong>スクラムイベント</strong>）· 3つのアーティファクト（<strong>スクラムアーティファクト</strong>）。すべては各スプリント後に使用可能な<strong>インクリメント</strong>を目指します。</p>
+        <p><strong>スプリント</strong>はスクラムの心臓 — 最長<strong>4週間</strong>の固定イテレーション。進捗のためにスプリントを延長することはできません。スプリントには残り5つのイベントすべてが含まれます。</p>
+      </div>
+      <div data-en>
+        <p><strong>Scrum</strong> is a lightweight framework for developing complex products through short iterations. It's not a methodology — it's a minimal framework; teams fill in the rest.</p>
+        <p><strong>Scrum structure:</strong> 3 accountabilities (<strong>Scrum Team</strong>) · 5 events (<strong>Scrum Events</strong>) · 3 artifacts (<strong>Scrum Artifacts</strong>). All aimed at the ultimate goal: a usable <strong>Increment</strong> after every Sprint.</p>
+        <p>The <strong>Sprint</strong> is Scrum's heartbeat — a fixed iteration of maximum <strong>4 weeks</strong>. Sprints cannot be extended to "catch up." The Sprint contains all other 4 events.</p>
+      </div>
+    </div>
+    <div class="diagram-box reveal d1" style="padding:20px;flex-direction:column;gap:10px;align-items:flex-start;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600);width:100%;text-align:center">Scrum Framework at a Glance</div>
+      <div style="width:100%;display:flex;flex-direction:column;gap:8px">
+        <div style="background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);border-radius:10px;padding:12px 16px">
+          <div style="font-size:11px;font-weight:700;color:var(--scrum);margin-bottom:6px">👥 <span data-vi>3 Vai trò</span><span data-ja>3つの役割</span><span data-en>3 Accountabilities</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span style="background:rgba(249,115,22,.12);color:var(--scrum);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600">Product Owner</span>
+            <span style="background:rgba(249,115,22,.12);color:var(--scrum);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600">Scrum Master</span>
+            <span style="background:rgba(249,115,22,.12);color:var(--scrum);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600">Developers</span>
+          </div>
+        </div>
+        <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:12px 16px">
+          <div style="font-size:11px;font-weight:700;color:var(--ph1);margin-bottom:6px">📅 <span data-vi>5 Sự kiện</span><span data-ja>5つのイベント</span><span data-en>5 Events</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span style="background:rgba(16,185,129,.1);color:var(--ph1);padding:3px 8px;border-radius:99px;font-size:10px;font-weight:600">Sprint</span>
+            <span style="background:rgba(16,185,129,.1);color:var(--ph1);padding:3px 8px;border-radius:99px;font-size:10px;font-weight:600">Sprint Planning</span>
+            <span style="background:rgba(16,185,129,.1);color:var(--ph1);padding:3px 8px;border-radius:99px;font-size:10px;font-weight:600">Daily Scrum</span>
+            <span style="background:rgba(16,185,129,.1);color:var(--ph1);padding:3px 8px;border-radius:99px;font-size:10px;font-weight:600">Sprint Review</span>
+            <span style="background:rgba(16,185,129,.1);color:var(--ph1);padding:3px 8px;border-radius:99px;font-size:10px;font-weight:600">Retrospective</span>
+          </div>
+        </div>
+        <div style="background:rgba(79,70,229,.08);border:1px solid rgba(79,70,229,.2);border-radius:10px;padding:12px 16px">
+          <div style="font-size:11px;font-weight:700;color:var(--accent-blue);margin-bottom:6px">📦 <span data-vi>3 Artifact</span><span data-ja>3つのアーティファクト</span><span data-en>3 Artifacts</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span style="background:rgba(79,70,229,.1);color:var(--accent-blue);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600">Product Backlog</span>
+            <span style="background:rgba(79,70,229,.1);color:var(--accent-blue);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600">Sprint Backlog</span>
+            <span style="background:rgba(79,70,229,.1);color:var(--accent-blue);padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600">Increment</span>
+          </div>
+        </div>
+        <div style="background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.2);border-radius:10px;padding:10px 16px;text-align:center">
+          <div style="font-size:12px;font-weight:700;color:var(--ph3)" data-vi>🎯 Sprint tối đa 4 tuần · Scrum Team tự tổ chức · Cross-functional</div>
+          <div style="font-size:12px;font-weight:700;color:var(--ph3)" data-ja>🎯 最大4週間スプリント · 自己組織化 · クロスファンクショナル</div>
+          <div style="font-size:12px;font-weight:700;color:var(--ph3)" data-en>🎯 Max 4-week Sprint · Self-managing · Cross-functional</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="key-terms reveal">
+    <span class="kt-label">Key Terms</span>
+    <span class="kt-pill">Sprint</span><span class="kt-pill">Scrum Team</span>
+    <span class="kt-pill">Increment</span><span class="kt-pill">Self-managing</span>
+    <span class="kt-pill">Cross-functional</span><span class="kt-pill">Scrum Guide</span>
+  </div>
+  <div class="video-refs reveal">
+    <span class="vr-label">📺 Videos</span>
+    <a href="https://www.youtube.com/results?search_query=scrum+framework+tong+quan+tieng+viet+PSM" target="_blank" rel="noopener" class="vr-link vr-vi">🇻🇳 Tiếng Việt</a>
+    <a href="https://www.youtube.com/results?search_query=スクラムフレームワーク+全体像+PSM+解説" target="_blank" rel="noopener" class="vr-link vr-jp">🇯🇵 日本語</a>
+    <a href="https://www.youtube.com/results?search_query=scrum+framework+overview+PSM+I+exam+prep" target="_blank" rel="noopener" class="vr-link vr-en">🇬🇧 English</a>
+  </div>
+  <div class="pq-card reveal">
+    <div class="pq-label">🎯 Practice Question</div>
+    <div class="pq-question">
+      <div data-vi>Độ dài tối đa của một Sprint là bao nhiêu?</div>
+      <div data-ja>スプリントの最大期間はどれくらいか？</div>
+      <div data-en>What is the maximum length of a Sprint?</div>
+    </div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. 2 <span data-vi>tuần</span><span data-ja>週間</span><span data-en>weeks</span></div>
+      <div class="pq-opt" data-correct="true">B. 4 <span data-vi>tuần</span><span data-ja>週間</span><span data-en>weeks</span></div>
+      <div class="pq-opt" data-correct="false">C. 6 <span data-vi>tuần</span><span data-ja>週間</span><span data-en>weeks</span></div>
+      <div class="pq-opt" data-correct="false">D. <span data-vi>Không giới hạn</span><span data-ja>制限なし</span><span data-en>No limit</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M03 -->
+<section class="module-section bg-dark" id="m03">
+<div class="mod-wrap">
+  <div class="mod-header reveal">
+    <span class="mod-num">03</span>
+    <span class="mod-tag ph1" data-vi>Nền tảng</span><span class="mod-tag ph1" data-ja>基礎</span><span class="mod-tag ph1" data-en>Foundation</span>
+    <h2 class="mod-title"><span data-vi>5 Giá trị Scrum (Scrum Values)</span><span data-ja>スクラムの5つの価値観</span><span data-en>5 Scrum Values</span></h2>
+  </div>
+  <div class="two-col">
+    <div class="theory-block reveal">
+      <div data-vi>
+        <p>5 giá trị Scrum không phải quy tắc — đây là <strong>nền văn hóa</strong> mà Scrum Team cần xây dựng để framework hoạt động hiệu quả:</p>
+        <p><strong>Commitment (Cam kết):</strong> Mỗi thành viên cam kết đạt Sprint Goal và hỗ trợ lẫn nhau. Không phải cam kết hoàn thành tất cả backlog items.<br><strong>Courage (Can đảm):</strong> Dám làm điều đúng, dám nói sự thật khó nghe, dám thử nghiệm và chấp nhận thất bại.<br><strong>Focus (Tập trung):</strong> Tập trung vào Sprint Goal và công việc của Sprint hiện tại.<br><strong>Openness (Cởi mở):</strong> Cởi mở về tiến độ, trở ngại, và các vấn đề — với nhau và với stakeholder.<br><strong>Respect (Tôn trọng):</strong> Tôn trọng năng lực và sự độc lập của nhau.</p>
+      </div>
+      <div data-ja>
+        <p>5つのスクラム価値観はルールではなく、フレームワークを効果的に機能させるためにスクラムチームが築くべき<strong>文化</strong>です：</p>
+        <p><strong>コミットメント：</strong>各メンバーがスプリントゴールの達成とお互いのサポートにコミットします。<br><strong>勇気：</strong>正しいことをする勇気、困難な真実を語る勇気、実験と失敗を受け入れる勇気。<br><strong>集中：</strong>スプリントゴールと現在のスプリントの作業に集中する。<br><strong>オープンさ：</strong>進捗・障害・問題についてお互いとステークホルダーにオープンでいる。<br><strong>尊重：</strong>お互いの能力と自律性を尊重する。</p>
+      </div>
+      <div data-en>
+        <p>The 5 Scrum Values aren't rules — they're the <strong>culture</strong> the Scrum Team must build for the framework to work effectively:</p>
+        <p><strong>Commitment:</strong> Each member commits to the Sprint Goal and supporting each other — not necessarily completing every backlog item.<br><strong>Courage:</strong> Do the right thing, speak difficult truths, experiment and accept failure.<br><strong>Focus:</strong> Focus on the Sprint Goal and the work of the current Sprint.<br><strong>Openness:</strong> Be open about progress, impediments, and issues — with each other and stakeholders.<br><strong>Respect:</strong> Respect each other's capabilities and independence.</p>
+      </div>
+    </div>
+    <div class="diagram-box reveal d1" style="padding:24px;flex-direction:column;gap:12px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-400);text-align:center">5 Scrum Values</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%">
+        <div style="background:rgba(249,115,22,.1);border:2px solid rgba(249,115,22,.3);border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:22px;margin-bottom:6px">🎯</div>
+          <div style="font-size:13px;font-weight:800;color:var(--scrum)">Commitment</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-vi>Cam kết</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-ja>コミットメント</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-en>Sprint Goal</div>
+        </div>
+        <div style="background:rgba(249,115,22,.1);border:2px solid rgba(249,115,22,.3);border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:22px;margin-bottom:6px">⚡</div>
+          <div style="font-size:13px;font-weight:800;color:var(--scrum)">Courage</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-vi>Can đảm</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-ja>勇気</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-en>Speak truth</div>
+        </div>
+        <div style="background:rgba(249,115,22,.1);border:2px solid rgba(249,115,22,.3);border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:22px;margin-bottom:6px">🔍</div>
+          <div style="font-size:13px;font-weight:800;color:var(--scrum)">Focus</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-vi>Tập trung</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-ja>集中</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-en>Sprint work</div>
+        </div>
+        <div style="background:rgba(249,115,22,.1);border:2px solid rgba(249,115,22,.3);border-radius:12px;padding:14px;text-align:center">
+          <div style="font-size:22px;margin-bottom:6px">🤝</div>
+          <div style="font-size:13px;font-weight:800;color:var(--scrum)">Openness</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-vi>Cởi mở</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-ja>オープンさ</div>
+          <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-en>Transparency</div>
+        </div>
+      </div>
+      <div style="background:rgba(249,115,22,.15);border:2px solid rgba(249,115,22,.4);border-radius:12px;padding:14px;text-align:center;width:100%">
+        <div style="font-size:22px;margin-bottom:6px">🌟</div>
+        <div style="font-size:14px;font-weight:800;color:var(--scrum)">Respect</div>
+        <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-vi>Tôn trọng — nền tảng của cả 4 giá trị trên</div>
+        <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-ja>尊重 — 他の4つの価値観の基盤</div>
+        <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-en>Respect — foundation for the other 4</div>
+      </div>
+    </div>
+  </div>
+  <div class="key-terms reveal">
+    <span class="kt-label">Key Terms</span>
+    <span class="kt-pill">Commitment</span><span class="kt-pill">Courage</span>
+    <span class="kt-pill">Focus</span><span class="kt-pill">Openness</span>
+    <span class="kt-pill">Respect</span><span class="kt-pill">Sprint Goal</span>
+  </div>
+  <div class="video-refs reveal">
+    <span class="vr-label">📺 Videos</span>
+    <a href="https://www.youtube.com/results?search_query=5+gia+tri+scrum+values+tieng+viet+PSM" target="_blank" rel="noopener" class="vr-link vr-vi">🇻🇳 Tiếng Việt</a>
+    <a href="https://www.youtube.com/results?search_query=スクラム5つの価値観+PSM+解説" target="_blank" rel="noopener" class="vr-link vr-jp">🇯🇵 日本語</a>
+    <a href="https://www.youtube.com/results?search_query=5+scrum+values+PSM+I+exam+commitment+courage" target="_blank" rel="noopener" class="vr-link vr-en">🇬🇧 English</a>
+  </div>
+  <div class="pq-card reveal">
+    <div class="pq-label">🎯 Practice Question</div>
+    <div class="pq-question">
+      <div data-vi>Đâu là 5 Giá trị Scrum chính xác?</div>
+      <div data-ja>正確な5つのスクラム価値観はどれか？</div>
+      <div data-en>Which correctly lists the 5 Scrum Values?</div>
+    </div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="true">A. Commitment, Courage, Focus, Openness, Respect</div>
+      <div class="pq-opt" data-correct="false">B. Communication, Collaboration, Courage, Focus, Trust</div>
+      <div class="pq-opt" data-correct="false">C. Transparency, Inspection, Adaptation, Focus, Respect</div>
+      <div class="pq-opt" data-correct="false">D. Agility, Courage, Focus, Openness, Trust</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M04 -->
+<section class="module-section bg-light" id="m04">
+<div class="mod-wrap">
+  <div class="mod-header reveal">
+    <span class="mod-num">04</span>
+    <span class="mod-tag ph1" data-vi>Nền tảng</span><span class="mod-tag ph1" data-ja>基礎</span><span class="mod-tag ph1" data-en>Foundation</span>
+    <h2 class="mod-title"><span data-vi>3 Trụ cột Scrum — Empiricism</span><span data-ja>スクラムの3つの柱</span><span data-en>3 Pillars of Scrum Empiricism</span></h2>
+  </div>
+  <div class="two-col">
+    <div class="theory-block reveal">
+      <div data-vi>
+        <p>Scrum dựa trên <strong>Empiricism (Chủ nghĩa kinh nghiệm)</strong> — kiến thức đến từ trải nghiệm và quan sát thực tế, không phải lý thuyết trừu tượng. Ba trụ cột duy trì empiricism:</p>
+        <p><strong>Transparency (Minh bạch):</strong> Quá trình và công việc phải hiển thị rõ ràng với tất cả những ai có trách nhiệm. Definition of Done tạo ra transparency về Increment.</p>
+        <p><strong>Inspection (Kiểm tra):</strong> Các artifact và tiến độ phải được kiểm tra thường xuyên để phát hiện sai lệch không mong muốn. 5 sự kiện Scrum là cơ hội chính thức để Inspect.</p>
+        <p><strong>Adaptation (Thích nghi):</strong> Nếu phát hiện sai lệch vượt ngưỡng chấp nhận, quy trình hoặc sản phẩm phải được điều chỉnh ngay. Retrospective là sự kiện Adapt chính thức nhất về quy trình.</p>
+      </div>
+      <div data-ja>
+        <p>スクラムは<strong>経験主義（Empiricism）</strong>に基づいています — 知識は抽象的な理論ではなく、実際の体験と観察から生まれます。経験主義を維持する3つの柱：</p>
+        <p><strong>透明性（Transparency）：</strong>プロセスと作業は、責任を持つすべての人に明確に見えなければなりません。定義されたDoneがインクリメントの透明性を生み出します。</p>
+        <p><strong>検査（Inspection）：</strong>望ましくない差異を検出するため、アーティファクトと進捗を頻繁に検査する必要があります。5つのスクラムイベントが公式な検査の機会です。</p>
+        <p><strong>適応（Adaptation）：</strong>許容範囲を超えた差異が検出された場合、プロセスまたは製品を直ちに調整する必要があります。レトロスペクティブはプロセスに関する最も公式な適応イベントです。</p>
+      </div>
+      <div data-en>
+        <p>Scrum is founded on <strong>Empiricism</strong> — knowledge comes from experience and observation, not abstract theory. Three pillars uphold empiricism:</p>
+        <p><strong>Transparency:</strong> Significant aspects of the process must be visible to those responsible. The Definition of Done creates transparency about the Increment.</p>
+        <p><strong>Inspection:</strong> Scrum artifacts and progress must be inspected frequently to detect unwanted variances. The 5 Scrum Events are the formal opportunities to inspect.</p>
+        <p><strong>Adaptation:</strong> If inspection reveals deviation beyond acceptable limits, the process or product must be adjusted immediately. The Retrospective is the most formal event for process adaptation.</p>
+      </div>
+    </div>
+    <div class="diagram-box reveal d1" style="padding:24px;flex-direction:column;gap:12px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray-600);text-align:center">3 Pillars of Scrum</div>
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%">
+        <div style="background:rgba(6,182,212,.08);border:2px solid rgba(6,182,212,.3);border-radius:14px;padding:16px;display:flex;align-items:flex-start;gap:14px">
+          <div style="font-size:28px">👁️</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;color:#06B6D4;margin-bottom:4px">Transparency</div>
+            <div style="font-size:12px;color:var(--gray-600)" data-vi>Mọi người đều thấy rõ tình trạng thực tế</div>
+            <div style="font-size:12px;color:var(--gray-600)" data-ja>実際の状況が全員に見える</div>
+            <div style="font-size:12px;color:var(--gray-600)" data-en>Everyone sees the true state of things</div>
+          </div>
+        </div>
+        <div style="background:rgba(249,115,22,.08);border:2px solid rgba(249,115,22,.3);border-radius:14px;padding:16px;display:flex;align-items:flex-start;gap:14px">
+          <div style="font-size:28px">🔎</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;color:var(--scrum);margin-bottom:4px">Inspection</div>
+            <div style="font-size:12px;color:var(--gray-600)" data-vi>Thường xuyên kiểm tra để phát hiện sai lệch</div>
+            <div style="font-size:12px;color:var(--gray-600)" data-ja>差異を検出するため頻繁に検査</div>
+            <div style="font-size:12px;color:var(--gray-600)" data-en>Frequent checks to detect deviations</div>
+          </div>
+        </div>
+        <div style="background:rgba(16,185,129,.08);border:2px solid rgba(16,185,129,.3);border-radius:14px;padding:16px;display:flex;align-items:flex-start;gap:14px">
+          <div style="font-size:28px">🔄</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;color:var(--ph1);margin-bottom:4px">Adaptation</div>
+            <div style="font-size:12px;color:var(--gray-600)" data-vi>Điều chỉnh ngay khi phát hiện sai lệch</div>
+            <div style="font-size:12px;color:var(--gray-600)" data-ja>差異発見時は即座に調整</div>
+            <div style="font-size:12px;color:var(--gray-600)" data-en>Adjust immediately when deviations found</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.15);border-radius:10px;padding:10px;text-align:center;font-size:11px;color:var(--gray-600)" data-vi>T → I → A : Vòng lặp không ngừng trong mỗi Sprint</div>
+      <div style="background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.15);border-radius:10px;padding:10px;text-align:center;font-size:11px;color:var(--gray-600)" data-ja>T → I → A：各スプリント内の継続的なサイクル</div>
+      <div style="background:rgba(79,70,229,.06);border:1px solid rgba(79,70,229,.15);border-radius:10px;padding:10px;text-align:center;font-size:11px;color:var(--gray-600)" data-en>T → I → A: Continuous cycle within every Sprint</div>
+    </div>
+  </div>
+  <div class="key-terms reveal">
+    <span class="kt-label">Key Terms</span>
+    <span class="kt-pill">Empiricism</span><span class="kt-pill">Transparency</span>
+    <span class="kt-pill">Inspection</span><span class="kt-pill">Adaptation</span>
+    <span class="kt-pill">Lean Thinking</span><span class="kt-pill">Definition of Done</span>
+  </div>
+  <div class="video-refs reveal">
+    <span class="vr-label">📺 Videos</span>
+    <a href="https://www.youtube.com/results?search_query=3+tru+cot+scrum+empiricism+tieng+viet" target="_blank" rel="noopener" class="vr-link vr-vi">🇻🇳 Tiếng Việt</a>
+    <a href="https://www.youtube.com/results?search_query=スクラム3つの柱+経験主義+透明性+検査+適応+解説" target="_blank" rel="noopener" class="vr-link vr-jp">🇯🇵 日本語</a>
+    <a href="https://www.youtube.com/results?search_query=scrum+3+pillars+transparency+inspection+adaptation+PSM" target="_blank" rel="noopener" class="vr-link vr-en">🇬🇧 English</a>
+  </div>
+  <div class="pq-card reveal">
+    <div class="pq-label">🎯 Practice Question</div>
+    <div class="pq-question">
+      <div data-vi>Đâu là 3 trụ cột của Empiricism trong Scrum?</div>
+      <div data-ja>スクラムの経験主義における3つの柱はどれか？</div>
+      <div data-en>What are the 3 pillars of Scrum's empiricism?</div>
+    </div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. Planning, Execution, Review</div>
+      <div class="pq-opt" data-correct="true">B. Transparency, Inspection, Adaptation</div>
+      <div class="pq-opt" data-correct="false">C. Commitment, Courage, Respect</div>
+      <div class="pq-opt" data-correct="false">D. Vision, Collaboration, Delivery</div>
+    </div>
+  </div>
+</div>
+</section>
+<!-- M05: Product Owner & Product Backlog -->
+<section id="m05" class="module-section bg-dark reveal">
+<div class="module-inner">
+  <div class="module-tag ph2"><span data-vi>Vai trò</span><span data-ja>役割</span><span data-en>Role</span></div>
+  <div class="module-number">05</div>
+  <h2 class="module-h2">
+    <span data-vi>Product Owner & Product Backlog</span>
+    <span data-ja>プロダクトオーナーとプロダクトバックログ</span>
+    <span data-en>Product Owner & Product Backlog</span>
+  </h2>
+  <div class="two-col-grid">
+    <div>
+      <div class="theory-block">
+        <p data-vi><strong>Product Owner (PO)</strong> là người duy nhất chịu trách nhiệm tối đa hóa giá trị của sản phẩm. PO quản lý và sở hữu <em>Product Backlog</em> — danh sách có thứ tự của tất cả công việc cần làm. PO là <strong>một người, không phải ủy ban</strong>. Quyết định của PO phải được tôn trọng.</p>
+        <p data-ja><strong>プロダクトオーナー（PO）</strong>は製品の価値を最大化する唯一の責任者。<em>プロダクトバックログ</em>（すべての作業の優先順位付きリスト）を管理・所有する。POは<strong>一人の人物であり、委員会ではない</strong>。POの決定は尊重されなければならない。</p>
+        <p data-en><strong>Product Owner (PO)</strong> is the sole person accountable for maximizing product value. The PO manages the <em>Product Backlog</em> — an ordered list of everything needed in the product. PO is <strong>one person, not a committee</strong>. PO decisions must be respected.</p>
+      </div>
+      <div class="theory-block">
+        <p data-vi><strong>Product Goal</strong> là cam kết của Product Backlog — mô tả trạng thái tương lai của sản phẩm, là mục tiêu dài hạn mà Scrum Team hướng đến. Scrum Team chỉ theo đuổi <strong>một Product Goal tại một thời điểm</strong>.</p>
+        <p data-ja><strong>プロダクトゴール</strong>はプロダクトバックログのコミットメント。製品の将来の状態を説明し、スクラムチームが目指す長期目標。スクラムチームは<strong>一度に一つのプロダクトゴール</strong>のみを追求する。</p>
+        <p data-en><strong>Product Goal</strong> is the commitment of the Product Backlog — it describes the future state of the product and is the long-term objective the Scrum Team pursues. The Scrum Team pursues <strong>one Product Goal at a time</strong>.</p>
+      </div>
+      <div class="key-terms-row">
+        <span class="kt-pill">Product Backlog</span>
+        <span class="kt-pill">Product Goal</span>
+        <span class="kt-pill">PBI (Backlog Item)</span>
+        <span class="kt-pill">Backlog Refinement</span>
+        <span class="kt-pill">Ordering (≠ Priority)</span>
+      </div>
+    </div>
+    <div class="diagram-box">
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%">
+        <div style="background:rgba(249,115,22,0.12);border:1px solid rgba(249,115,22,0.3);border-radius:10px;padding:18px;text-align:center">
+          <div style="font-size:11px;letter-spacing:.1em;color:var(--scrum);font-weight:700;margin-bottom:6px">PRODUCT BACKLOG</div>
+          <div style="font-size:12px;color:var(--gray-400);margin-bottom:12px" data-vi>Sở hữu bởi Product Owner · Có thứ tự (ordered)</div>
+          <div style="font-size:12px;color:var(--gray-400);margin-bottom:12px" data-ja>PO所有 · 優先順位付き</div>
+          <div style="font-size:12px;color:var(--gray-400);margin-bottom:12px" data-en>Owned by PO · Ordered (not just prioritized)</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="background:rgba(249,115,22,0.25);border-radius:6px;padding:8px;font-size:12px;font-weight:600;color:var(--white)">#1 — Sprint Goal candidate</div>
+            <div style="background:rgba(249,115,22,0.15);border-radius:6px;padding:8px;font-size:12px;color:var(--white)">#2 — Ready PBI</div>
+            <div style="background:rgba(249,115,22,0.08);border-radius:6px;padding:8px;font-size:12px;color:var(--gray-400)">#3 — Rough PBI</div>
+            <div style="background:rgba(249,115,22,0.04);border-radius:6px;padding:8px;font-size:12px;color:var(--gray-600)">#n — Future idea...</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div style="flex:1;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:12px;text-align:center">
+            <div style="font-size:10px;color:#10B981;font-weight:700;letter-spacing:.08em;margin-bottom:4px">REFINEMENT</div>
+            <div style="font-size:11px;color:var(--gray-400)" data-vi>≤ 10% capacity Sprint</div>
+            <div style="font-size:11px;color:var(--gray-400)" data-ja>スプリント容量の10%以下</div>
+            <div style="font-size:11px;color:var(--gray-400)" data-en>≤ 10% Sprint capacity</div>
+          </div>
+          <div style="flex:1;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);border-radius:8px;padding:12px;text-align:center">
+            <div style="font-size:10px;color:#8B5CF6;font-weight:700;letter-spacing:.08em;margin-bottom:4px">PRODUCT GOAL</div>
+            <div style="font-size:11px;color:var(--gray-400)" data-vi>Cam kết dài hạn của PB</div>
+            <div style="font-size:11px;color:var(--gray-400)" data-ja>PBの長期コミットメント</div>
+            <div style="font-size:11px;color:var(--gray-400)" data-en>Long-term commitment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="video-row">
+    <a href="https://www.youtube.com/results?search_query=Product+Owner+Product+Backlog+Scrum+tieng+viet" target="_blank" rel="noopener" class="video-link" data-vi>📺 Video Tiếng Việt: Product Owner là ai?</a>
+    <a href="https://www.youtube.com/results?search_query=プロダクトオーナー+プロダクトバックログ+スクラム" target="_blank" rel="noopener" class="video-link" data-ja>📺 日本語動画：プロダクトオーナーとは</a>
+    <a href="https://www.youtube.com/results?search_query=Product+Owner+responsibilities+Scrum+Guide+2020" target="_blank" rel="noopener" class="video-link" data-en>📺 English: Product Owner & Backlog explained</a>
+  </div>
+  <div class="pq-card">
+    <div class="pq-q" data-vi>❓ Ai là người duy nhất có thể hủy một Sprint?</div>
+    <div class="pq-q" data-ja>❓ スプリントをキャンセルできる唯一の人は誰か？</div>
+    <div class="pq-q" data-en>❓ Who is the only person who can cancel a Sprint?</div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. Scrum Master</div>
+      <div class="pq-opt" data-correct="true">B. Product Owner</div>
+      <div class="pq-opt" data-correct="false">C. Developers</div>
+      <div class="pq-opt" data-correct="false">D. Stakeholders</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M06: Scrum Master -->
+<section id="m06" class="module-section bg-white reveal">
+<div class="module-inner">
+  <div class="module-tag ph1"><span data-vi>Vai trò</span><span data-ja>役割</span><span data-en>Role</span></div>
+  <div class="module-number">06</div>
+  <h2 class="module-h2" style="color:var(--black)">
+    <span data-vi>Scrum Master — Servant-Leader</span>
+    <span data-ja>スクラムマスター — サーバントリーダー</span>
+    <span data-en>Scrum Master — Servant-Leader</span>
+  </h2>
+  <div class="two-col-grid">
+    <div>
+      <div class="theory-block" style="background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.08)">
+        <p data-vi><strong>Scrum Master</strong> chịu trách nhiệm về hiệu quả của Scrum Team. SM thực hiện điều này bằng cách giúp mọi người <em>hiểu lý thuyết và thực hành Scrum</em>. SM là <strong>true leader</strong> phục vụ Scrum Team và tổ chức rộng hơn — không phải manager.</p>
+        <p data-ja><strong>スクラムマスター</strong>はスクラムチームの有効性に責任を持つ。SMはすべての人がスクラムの理論と実践を理解できるよう支援する。SMはスクラムチームと組織全体に奉仕する<strong>トゥルーリーダー</strong>であり、マネージャーではない。</p>
+        <p data-en><strong>Scrum Master</strong> is accountable for the Scrum Team's effectiveness. The SM does this by enabling everyone to understand Scrum theory and practice. The SM is a <strong>true leader</strong> serving the Scrum Team and the larger organization — not a manager.</p>
+      </div>
+      <div class="key-terms-row">
+        <span class="kt-pill" style="background:rgba(16,185,129,0.15);color:#10B981;border-color:rgba(16,185,129,0.3)">Serves PO</span>
+        <span class="kt-pill" style="background:rgba(16,185,129,0.15);color:#10B981;border-color:rgba(16,185,129,0.3)">Serves Developers</span>
+        <span class="kt-pill" style="background:rgba(16,185,129,0.15);color:#10B981;border-color:rgba(16,185,129,0.3)">Serves Organization</span>
+        <span class="kt-pill" style="background:rgba(16,185,129,0.15);color:#10B981;border-color:rgba(16,185,129,0.3)">Removes Impediments</span>
+        <span class="kt-pill" style="background:rgba(16,185,129,0.15);color:#10B981;border-color:rgba(16,185,129,0.3)">Facilitates Events</span>
+      </div>
+    </div>
+    <div class="diagram-box" style="background:rgba(0,0,0,0.03)">
+      <div style="width:100%">
+        <div style="text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--black);margin-bottom:16px">3 SERVICES OF SCRUM MASTER</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="border-left:3px solid var(--scrum);padding:12px 16px;background:rgba(249,115,22,0.06);border-radius:0 8px 8px 0">
+            <div style="font-size:11px;font-weight:700;color:var(--scrum);letter-spacing:.08em;margin-bottom:4px">TO PRODUCT OWNER</div>
+            <div style="font-size:12px;color:#555" data-vi>Giúp PO tìm kỹ thuật quản lý PB hiệu quả, đảm bảo PB rõ ràng và dễ hiểu</div>
+            <div style="font-size:12px;color:#555" data-ja>効果的なPB管理手法の発見支援、PBの明確化</div>
+            <div style="font-size:12px;color:#555" data-en>Help PO find techniques for effective PB management; ensure PB is clear</div>
+          </div>
+          <div style="border-left:3px solid #10B981;padding:12px 16px;background:rgba(16,185,129,0.06);border-radius:0 8px 8px 0">
+            <div style="font-size:11px;font-weight:700;color:#10B981;letter-spacing:.08em;margin-bottom:4px">TO DEVELOPERS</div>
+            <div style="font-size:12px;color:#555" data-vi>Coaching tự quản lý, giúp tập trung vào tạo ra Increments có giá trị cao, loại bỏ impediments</div>
+            <div style="font-size:12px;color:#555" data-ja>自己管理のコーチング、高価値インクリメント作成への集中支援、障害の除去</div>
+            <div style="font-size:12px;color:#555" data-en>Coach self-management, help focus on high-value Increments, remove impediments</div>
+          </div>
+          <div style="border-left:3px solid #8B5CF6;padding:12px 16px;background:rgba(139,92,246,0.06);border-radius:0 8px 8px 0">
+            <div style="font-size:11px;font-weight:700;color:#8B5CF6;letter-spacing:.08em;margin-bottom:4px">TO ORGANIZATION</div>
+            <div style="font-size:12px;color:#555" data-vi>Dẫn dắt và đào tạo tổ chức áp dụng Scrum, làm việc với các SM khác để tăng hiệu quả Scrum</div>
+            <div style="font-size:12px;color:#555" data-ja>スクラム導入のリード・訓練、他SMとの協力によるスクラム有効性向上</div>
+            <div style="font-size:12px;color:#555" data-en>Lead/train organization in Scrum adoption; work with other SMs to increase Scrum effectiveness</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="video-row">
+    <a href="https://www.youtube.com/results?search_query=Scrum+Master+la+gi+vai+tro+tieng+viet" target="_blank" rel="noopener" class="video-link" data-vi>📺 Video Tiếng Việt: Scrum Master là gì?</a>
+    <a href="https://www.youtube.com/results?search_query=スクラムマスターの役割+サーバントリーダー" target="_blank" rel="noopener" class="video-link" data-ja>📺 日本語動画：スクラムマスターの役割</a>
+    <a href="https://www.youtube.com/results?search_query=Scrum+Master+role+servant+leader+Scrum+Guide+2020" target="_blank" rel="noopener" class="video-link" data-en>📺 English: Scrum Master explained</a>
+  </div>
+  <div class="pq-card">
+    <div class="pq-q" data-vi>❓ Scrum Master giúp tổ chức theo cách nào sau đây?</div>
+    <div class="pq-q" data-ja>❓ スクラムマスターは組織をどのように支援するか？</div>
+    <div class="pq-q" data-en>❓ How does the Scrum Master serve the organization?</div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. Quản lý dự án và phân công công việc cho Developers</div>
+      <div class="pq-opt" data-correct="false">B. Quyết định Sprint Goal cho mỗi Sprint</div>
+      <div class="pq-opt" data-correct="true">C. Dẫn dắt và đào tạo tổ chức trong việc áp dụng Scrum</div>
+      <div class="pq-opt" data-correct="false">D. Chịu trách nhiệm về chất lượng sản phẩm cuối cùng</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M07: Developers -->
+<section id="m07" class="module-section bg-dark reveal">
+<div class="module-inner">
+  <div class="module-tag ph2"><span data-vi>Vai trò</span><span data-ja>役割</span><span data-en>Role</span></div>
+  <div class="module-number">07</div>
+  <h2 class="module-h2">
+    <span data-vi>Developers — Nhóm phát triển tự quản</span>
+    <span data-ja>開発者 — 自己管理チーム</span>
+    <span data-en>Developers — Self-Managing Team</span>
+  </h2>
+  <div class="two-col-grid">
+    <div>
+      <div class="theory-block">
+        <p data-vi><strong>Developers</strong> là những người trong Scrum Team cam kết tạo ra bất kỳ khía cạnh nào của một Increment có thể dùng được trong mỗi Sprint. Developers là <strong>tự quản lý</strong> (self-managing) — họ tự quyết định <em>ai làm gì, khi nào, và như thế nào</em>.</p>
+        <p data-ja><strong>開発者</strong>は各スプリントで使用可能なインクリメントのあらゆる側面を作成することを約束するスクラムチームメンバー。開発者は<strong>自己管理</strong>——<em>誰が何をいつどのように行うか</em>を自分たちで決定する。</p>
+        <p data-en><strong>Developers</strong> are the people in the Scrum Team committed to creating any aspect of a usable Increment each Sprint. Developers are <strong>self-managing</strong> — they internally decide <em>who does what, when, and how</em>.</p>
+      </div>
+      <div class="theory-block">
+        <p data-vi>Scrum Team bao gồm: 1 Product Owner + 1 Scrum Master + Developers. Kích thước tối ưu: <strong>10 người hoặc ít hơn</strong>. Đủ nhỏ để agile, đủ lớn để hoàn thành công việc có ý nghĩa. <strong>Sprint Backlog</strong> thuộc sở hữu của Developers.</p>
+        <p data-ja>スクラムチーム：PO1名＋SM1名＋開発者。最適サイズ：<strong>10名以下</strong>。アジャイルに保てる小ささ、意味ある作業を完了できる大きさ。<strong>スプリントバックログ</strong>は開発者が所有。</p>
+        <p data-en>Scrum Team = 1 PO + 1 SM + Developers. Optimal size: <strong>10 or fewer</strong>. Small enough to be agile, large enough to complete significant work. <strong>Sprint Backlog</strong> is owned by Developers.</p>
+      </div>
+      <div class="key-terms-row">
+        <span class="kt-pill">Self-managing</span>
+        <span class="kt-pill">Cross-functional</span>
+        <span class="kt-pill">Sprint Backlog (owned by Devs)</span>
+        <span class="kt-pill">≤ 10 members</span>
+        <span class="kt-pill">No sub-teams</span>
+      </div>
+    </div>
+    <div class="diagram-box">
+      <div style="width:100%">
+        <div style="text-align:center;margin-bottom:16px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gray-400)">SCRUM TEAM STRUCTURE</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+          <div style="display:flex;gap:12px;width:100%">
+            <div style="flex:1;background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.3);border-radius:10px;padding:14px;text-align:center">
+              <div style="font-size:24px;margin-bottom:4px">🎯</div>
+              <div style="font-size:11px;font-weight:700;color:var(--scrum)">PRODUCT OWNER</div>
+              <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-vi>Tối đa hóa giá trị</div>
+              <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-ja>価値の最大化</div>
+              <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-en>Maximize value</div>
+            </div>
+            <div style="flex:1;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:14px;text-align:center">
+              <div style="font-size:24px;margin-bottom:4px">🛡️</div>
+              <div style="font-size:11px;font-weight:700;color:#10B981">SCRUM MASTER</div>
+              <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-vi>Hiệu quả team</div>
+              <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-ja>チームの有効性</div>
+              <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-en>Team effectiveness</div>
+            </div>
+          </div>
+          <div style="width:100%;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:10px;padding:14px;text-align:center">
+            <div style="font-size:24px;margin-bottom:4px">⚙️</div>
+            <div style="font-size:11px;font-weight:700;color:#8B5CF6">DEVELOPERS</div>
+            <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-vi>Tạo ra Increment · Tự quản lý · Cross-functional</div>
+            <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-ja>インクリメント作成 · 自己管理 · クロスファンクショナル</div>
+            <div style="font-size:10px;color:var(--gray-400);margin-top:4px" data-en>Create Increment · Self-managing · Cross-functional</div>
+          </div>
+          <div style="font-size:11px;color:var(--gray-600);text-align:center;background:rgba(255,255,255,0.05);border-radius:8px;padding:8px;width:100%">
+            <span data-vi>Tổng team ≤ 10 người · Không có sub-team</span>
+            <span data-ja>チーム全体10名以下 · サブチームなし</span>
+            <span data-en>Total team ≤ 10 · No sub-teams</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="video-row">
+    <a href="https://www.youtube.com/results?search_query=Scrum+Team+Developers+tu+quan+ly+tieng+viet" target="_blank" rel="noopener" class="video-link" data-vi>📺 Video Tiếng Việt: Developers trong Scrum</a>
+    <a href="https://www.youtube.com/results?search_query=スクラム開発者+自己管理チーム+役割" target="_blank" rel="noopener" class="video-link" data-ja>📺 日本語動画：スクラム開発者の役割</a>
+    <a href="https://www.youtube.com/results?search_query=Scrum+Developers+accountability+self+managing+2020" target="_blank" rel="noopener" class="video-link" data-en>📺 English: Scrum Developers explained</a>
+  </div>
+  <div class="pq-card">
+    <div class="pq-q" data-vi>❓ Ai quyết định cách thực hiện công việc trong Sprint?</div>
+    <div class="pq-q" data-ja>❓ スプリントでの作業方法を決定するのは誰か？</div>
+    <div class="pq-q" data-en>❓ Who decides how the work within a Sprint is performed?</div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. Scrum Master</div>
+      <div class="pq-opt" data-correct="false">B. Product Owner</div>
+      <div class="pq-opt" data-correct="true">C. Developers</div>
+      <div class="pq-opt" data-correct="false">D. Stakeholders</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M08: Sprint & Sprint Planning -->
+<section id="m08" class="module-section bg-white reveal">
+<div class="module-inner">
+  <div class="module-tag ph1"><span data-vi>Sự kiện</span><span data-ja>イベント</span><span data-en>Event</span></div>
+  <div class="module-number">08</div>
+  <h2 class="module-h2" style="color:var(--black)">
+    <span data-vi>Sprint & Sprint Planning</span>
+    <span data-ja>スプリントとスプリントプランニング</span>
+    <span data-en>Sprint & Sprint Planning</span>
+  </h2>
+  <div class="two-col-grid">
+    <div>
+      <div class="theory-block" style="background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.08)">
+        <p data-vi><strong>Sprint</strong> là container của tất cả Scrum events — timebox cố định <strong>≤ 1 tháng</strong>. Sprint mới bắt đầu ngay khi Sprint trước kết thúc. <em>Không được thay đổi Sprint Goal, không được giảm chất lượng, scope có thể thương lượng với PO.</em></p>
+        <p data-ja><strong>スプリント</strong>は全スクラムイベントのコンテナ — 固定タイムボックス<strong>≤1ヶ月</strong>。前のスプリントが終わると新しいスプリントがすぐ始まる。<em>スプリントゴールの変更不可、品質低下不可、スコープはPOと交渉可能。</em></p>
+        <p data-en><strong>Sprint</strong> is the container for all Scrum events — fixed timebox <strong>≤ 1 month</strong>. A new Sprint starts immediately after the conclusion of the previous one. <em>No changes to Sprint Goal, no decrease in quality, scope may be clarified/renegotiated with PO.</em></p>
+      </div>
+      <div class="theory-block" style="background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.08)">
+        <p data-vi><strong>Sprint Planning</strong> timebox: <strong>8 giờ cho Sprint 4 tuần</strong> (ngắn hơn cho Sprint ngắn hơn). Ba chủ đề: <strong>Why</strong> (Sprint Goal) → <strong>What</strong> (chọn PBIs) → <strong>How</strong> (lập kế hoạch cụ thể, Sprint Backlog). Sprint Backlog = Sprint Goal + PBIs được chọn + kế hoạch thực hiện.</p>
+        <p data-ja><strong>スプリントプランニング</strong>タイムボックス：<strong>4週間スプリントで8時間</strong>（短いスプリントはより短く）。3つのトピック：<strong>なぜ</strong>（スプリントゴール）→<strong>何を</strong>（PBI選択）→<strong>どのように</strong>（詳細計画、スプリントバックログ）。</p>
+        <p data-en><strong>Sprint Planning</strong> timebox: <strong>8 hours for a 4-week Sprint</strong> (shorter for shorter Sprints). Three topics: <strong>Why</strong> (Sprint Goal) → <strong>What</strong> (select PBIs) → <strong>How</strong> (detailed plan, Sprint Backlog). Sprint Backlog = Sprint Goal + selected PBIs + plan for delivery.</p>
+      </div>
+      <div class="key-terms-row">
+        <span class="kt-pill" style="background:rgba(249,115,22,0.15);color:var(--scrum);border-color:rgba(249,115,22,0.3)">Sprint ≤ 1 month</span>
+        <span class="kt-pill" style="background:rgba(249,115,22,0.15);color:var(--scrum);border-color:rgba(249,115,22,0.3)">Sprint Goal</span>
+        <span class="kt-pill" style="background:rgba(249,115,22,0.15);color:var(--scrum);border-color:rgba(249,115,22,0.3)">Planning 8h timebox</span>
+        <span class="kt-pill" style="background:rgba(249,115,22,0.15);color:var(--scrum);border-color:rgba(249,115,22,0.3)">Sprint Backlog</span>
+        <span class="kt-pill" style="background:rgba(249,115,22,0.15);color:var(--scrum);border-color:rgba(249,115,22,0.3)">Why / What / How</span>
+      </div>
+    </div>
+    <div class="diagram-box" style="background:rgba(0,0,0,0.03)">
+      <div style="width:100%">
+        <div style="text-align:center;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--black);margin-bottom:14px">SPRINT PLANNING TOPICS</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:12px;background:rgba(249,115,22,0.08);border-radius:10px;padding:14px">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--scrum);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:14px;flex-shrink:0">W</div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--scrum);margin-bottom:2px">WHY?</div>
+              <div style="font-size:11px;color:#555" data-vi>Sprint Goal — cam kết của Sprint Backlog</div>
+              <div style="font-size:11px;color:#555" data-ja>スプリントゴール — スプリントバックログのコミットメント</div>
+              <div style="font-size:11px;color:#555" data-en>Sprint Goal — commitment of the Sprint Backlog</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;background:rgba(16,185,129,0.08);border-radius:10px;padding:14px">
+            <div style="width:36px;height:36px;border-radius:50%;background:#10B981;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:14px;flex-shrink:0">W</div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:#10B981;margin-bottom:2px">WHAT?</div>
+              <div style="font-size:11px;color:#555" data-vi>Chọn PBIs từ Product Backlog có thể hoàn thành trong Sprint</div>
+              <div style="font-size:11px;color:#555" data-ja>スプリント内で完了できるPBIをプロダクトバックログから選択</div>
+              <div style="font-size:11px;color:#555" data-en>Select PBIs from Product Backlog completable within Sprint</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;background:rgba(139,92,246,0.08);border-radius:10px;padding:14px">
+            <div style="width:36px;height:36px;border-radius:50%;background:#8B5CF6;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:14px;flex-shrink:0">H</div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:#8B5CF6;margin-bottom:2px">HOW?</div>
+              <div style="font-size:11px;color:#555" data-vi>Developers lập kế hoạch công việc chi tiết → Sprint Backlog</div>
+              <div style="font-size:11px;color:#555" data-ja>開発者が詳細作業計画を立てる → スプリントバックログ</div>
+              <div style="font-size:11px;color:#555" data-en>Developers plan detailed work tasks → Sprint Backlog</div>
+            </div>
+          </div>
+          <div style="text-align:center;font-size:11px;color:var(--scrum);font-weight:700;background:rgba(249,115,22,0.08);border-radius:8px;padding:8px">
+            ⏱ <span data-vi>Timebox: 8h (4 tuần) · 4h (2 tuần) · 2h (1 tuần)</span>
+            <span data-ja>タイムボックス：8h（4週間）· 4h（2週間）· 2h（1週間）</span>
+            <span data-en>Timebox: 8h (4-week) · 4h (2-week) · 2h (1-week)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="video-row">
+    <a href="https://www.youtube.com/results?search_query=Sprint+Planning+Scrum+tieng+viet+huong+dan" target="_blank" rel="noopener" class="video-link" data-vi>📺 Video Tiếng Việt: Sprint Planning là gì?</a>
+    <a href="https://www.youtube.com/results?search_query=スプリントプランニング+スクラム+やり方" target="_blank" rel="noopener" class="video-link" data-ja>📺 日本語動画：スプリントプランニング</a>
+    <a href="https://www.youtube.com/results?search_query=Sprint+Planning+Scrum+Guide+2020+explained" target="_blank" rel="noopener" class="video-link" data-en>📺 English: Sprint & Sprint Planning</a>
+  </div>
+  <div class="pq-card">
+    <div class="pq-q" data-vi>❓ Timebox của Sprint Planning cho Sprint 4 tuần là bao nhiêu?</div>
+    <div class="pq-q" data-ja>❓ 4週間スプリントのスプリントプランニングのタイムボックスは？</div>
+    <div class="pq-q" data-en>❓ What is the timebox for Sprint Planning for a 4-week Sprint?</div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. 4 giờ</div>
+      <div class="pq-opt" data-correct="true">B. 8 giờ</div>
+      <div class="pq-opt" data-correct="false">C. 2 giờ</div>
+      <div class="pq-opt" data-correct="false">D. Không giới hạn</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M09: Daily Scrum -->
+<section id="m09" class="module-section bg-dark reveal">
+<div class="module-inner">
+  <div class="module-tag ph1"><span data-vi>Sự kiện</span><span data-ja>イベント</span><span data-en>Event</span></div>
+  <div class="module-number">09</div>
+  <h2 class="module-h2">
+    <span data-vi>Daily Scrum — 15 phút mỗi ngày</span>
+    <span data-ja>デイリースクラム — 毎日15分</span>
+    <span data-en>Daily Scrum — 15 Minutes Every Day</span>
+  </h2>
+  <div class="two-col-grid">
+    <div>
+      <div class="theory-block">
+        <p data-vi><strong>Daily Scrum</strong> là sự kiện 15 phút dành cho <em>Developers</em>. Mục đích: kiểm tra tiến độ hướng tới <strong>Sprint Goal</strong> và điều chỉnh Sprint Backlog nếu cần. Daily Scrum diễn ra <strong>cùng thời gian và địa điểm</strong> mỗi ngày để giảm thiểu phức tạp. <em>Scrum Master không bắt buộc phải có mặt</em> nếu Developers tự điều hành.</p>
+        <p data-ja><strong>デイリースクラム</strong>は<em>開発者</em>のための15分のイベント。目的：<strong>スプリントゴール</strong>に向けた進捗確認とスプリントバックログの調整。複雑さを軽減するため<strong>毎日同じ時間・場所</strong>で実施。<em>開発者が自律的に運営する場合、SMの参加は必須ではない。</em></p>
+        <p data-en><strong>Daily Scrum</strong> is a 15-minute event for <em>Developers</em>. Purpose: inspect progress toward the <strong>Sprint Goal</strong> and adapt the Sprint Backlog as needed. Held at the <strong>same time and place each day</strong> to reduce complexity. <em>Scrum Master is not required</em> if Developers self-manage it.</p>
+      </div>
+      <div class="theory-block">
+        <p data-vi><strong>Lưu ý quan trọng:</strong> Daily Scrum <em>không phải</em> là buổi báo cáo cho Scrum Master hay PO. Đây là sự kiện của Developers. 3 câu hỏi cổ điển (What did I do yesterday / What will I do today / Impediments) <strong>không còn bắt buộc</strong> trong Scrum Guide 2020 — Developers tự chọn cấu trúc.</p>
+        <p data-ja><strong>重要：</strong>デイリースクラムはSMやPOへの報告会<em>ではない</em>。開発者のイベント。3つのクラシックな質問（昨日・今日・障害）はScrum Guide 2020では<strong>必須ではない</strong>——開発者が構造を自由に選択。</p>
+        <p data-en><strong>Important:</strong> Daily Scrum is <em>not</em> a status report to the SM or PO. It's a Developers' event. The classic 3 questions (yesterday/today/impediments) are <strong>no longer required</strong> in Scrum Guide 2020 — Developers choose their own structure.</p>
+      </div>
+      <div class="key-terms-row">
+        <span class="kt-pill">15-minute timebox</span>
+        <span class="kt-pill">Developers only</span>
+        <span class="kt-pill">Same time &amp; place</span>
+        <span class="kt-pill">Inspect Sprint Goal</span>
+        <span class="kt-pill">No 3-question rule (2020)</span>
+      </div>
+    </div>
+    <div class="diagram-box">
+      <div style="width:100%;text-align:center">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--gray-400);margin-bottom:20px">DAILY SCRUM FLOW</div>
+        <div style="display:flex;justify-content:center;margin-bottom:20px">
+          <div style="width:90px;height:90px;border-radius:50%;background:rgba(249,115,22,0.15);border:2px solid var(--scrum);display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-size:28px;font-weight:900;color:var(--scrum);line-height:1">15</div>
+            <div style="font-size:10px;color:var(--gray-400)">minutes</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:rgba(249,115,22,0.08);border-radius:8px;padding:12px;font-size:12px">
+            <strong style="color:var(--scrum)" data-vi>Kiểm tra tiến độ</strong>
+            <strong style="color:var(--scrum)" data-ja>進捗確認</strong>
+            <strong style="color:var(--scrum)" data-en>Inspect progress</strong>
+            <span style="color:var(--gray-400)"> → Sprint Goal</span>
+          </div>
+          <div style="background:rgba(16,185,129,0.08);border-radius:8px;padding:12px;font-size:12px">
+            <strong style="color:#10B981" data-vi>Điều chỉnh</strong>
+            <strong style="color:#10B981" data-ja>適応</strong>
+            <strong style="color:#10B981" data-en>Adapt</strong>
+            <span style="color:var(--gray-400)"> → Sprint Backlog</span>
+          </div>
+          <div style="background:rgba(139,92,246,0.08);border-radius:8px;padding:12px;font-size:12px;color:var(--gray-400)">
+            <span data-vi>Dành cho Developers · Scrum Master không bắt buộc</span>
+            <span data-ja>開発者向け · SM参加は任意</span>
+            <span data-en>For Developers · SM attendance optional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="video-row">
+    <a href="https://www.youtube.com/results?search_query=Daily+Scrum+Stand+up+meeting+tieng+viet" target="_blank" rel="noopener" class="video-link" data-vi>📺 Video Tiếng Việt: Daily Scrum hiệu quả</a>
+    <a href="https://www.youtube.com/results?search_query=デイリースクラム+15分+やり方" target="_blank" rel="noopener" class="video-link" data-ja>📺 日本語動画：デイリースクラムの進め方</a>
+    <a href="https://www.youtube.com/results?search_query=Daily+Scrum+Scrum+Guide+2020+15+minutes" target="_blank" rel="noopener" class="video-link" data-en>📺 English: Daily Scrum explained (2020)</a>
+  </div>
+  <div class="pq-card">
+    <div class="pq-q" data-vi>❓ Ai có trách nhiệm tham dự Daily Scrum?</div>
+    <div class="pq-q" data-ja>❓ デイリースクラムへの参加が責任として求められるのは誰か？</div>
+    <div class="pq-q" data-en>❓ Who is responsible for attending the Daily Scrum?</div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. Scrum Master, để điều phối cuộc họp</div>
+      <div class="pq-opt" data-correct="false">B. Product Owner, để kiểm tra tiến độ</div>
+      <div class="pq-opt" data-correct="true">C. Developers</div>
+      <div class="pq-opt" data-correct="false">D. Toàn bộ Scrum Team và các stakeholder</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M10: Sprint Review & Retrospective -->
+<section id="m10" class="module-section bg-white reveal">
+<div class="module-inner">
+  <div class="module-tag ph2"><span data-vi>Sự kiện</span><span data-ja>イベント</span><span data-en>Event</span></div>
+  <div class="module-number">10</div>
+  <h2 class="module-h2" style="color:var(--black)">
+    <span data-vi>Sprint Review & Retrospective</span>
+    <span data-ja>スプリントレビュー &amp; レトロスペクティブ</span>
+    <span data-en>Sprint Review &amp; Retrospective</span>
+  </h2>
+  <div class="two-col-grid">
+    <div>
+      <div class="theory-block" style="background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.08)">
+        <p data-vi><strong>Sprint Review</strong> (timebox: <strong>4 giờ/4-week sprint</strong>) — Scrum Team trình bày kết quả Sprint với stakeholders. Mục đích: kiểm tra Increment và điều chỉnh Product Backlog. <em>Đây là buổi làm việc, không phải demo show.</em> Output: Product Backlog đã được cập nhật.</p>
+        <p data-ja><strong>スプリントレビュー</strong>（タイムボックス：<strong>4週間スプリントで4時間</strong>）——スクラムチームはスプリントの成果をステークホルダーに提示。目的：インクリメントの検査とプロダクトバックログの調整。<em>作業セッションであり、デモショーではない。</em></p>
+        <p data-en><strong>Sprint Review</strong> (timebox: <strong>4 hours for 4-week sprint</strong>) — Scrum Team presents Sprint results to stakeholders. Purpose: inspect the Increment and adapt the Product Backlog. <em>This is a working session, not a demo show.</em> Output: updated Product Backlog.</p>
+      </div>
+      <div class="theory-block" style="background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.08)">
+        <p data-vi><strong>Sprint Retrospective</strong> (timebox: <strong>3 giờ/4-week sprint</strong>) — Scrum Team kiểm tra cách họ làm việc để cải thiện. Ba câu hỏi: <em>What went well? / What problems did we encounter? / What improvements?</em> Output: Actionable improvements cho Sprint tiếp theo. Đây là sự kiện <strong>cuối cùng</strong> của Sprint.</p>
+        <p data-ja><strong>スプリントレトロスペクティブ</strong>（タイムボックス：<strong>4週間スプリントで3時間</strong>）——スクラムチームが作業方法を検査・改善。3つの問い：うまくいったこと、問題、改善点。出力：次スプリントへの実行可能な改善策。スプリントの<strong>最後の</strong>イベント。</p>
+        <p data-en><strong>Sprint Retrospective</strong> (timebox: <strong>3 hours for 4-week sprint</strong>) — Scrum Team inspects how they work to improve. Three questions: <em>What went well? / What problems? / What improvements?</em> Output: Actionable improvements for next Sprint. This is the <strong>last</strong> event of the Sprint.</p>
+      </div>
+      <div class="key-terms-row">
+        <span class="kt-pill" style="background:rgba(16,185,129,0.15);color:#10B981;border-color:rgba(16,185,129,0.3)">Review: 4h timebox</span>
+        <span class="kt-pill" style="background:rgba(16,185,129,0.15);color:#10B981;border-color:rgba(16,185,129,0.3)">Retrospective: 3h timebox</span>
+        <span class="kt-pill" style="background:rgba(16,185,129,0.15);color:#10B981;border-color:rgba(16,185,129,0.3)">Inspect &amp; Adapt</span>
+        <span class="kt-pill" style="background:rgba(16,185,129,0.15);color:#10B981;border-color:rgba(16,185,129,0.3)">Retro = last event</span>
+      </div>
+    </div>
+    <div class="diagram-box" style="background:rgba(0,0,0,0.03)">
+      <div style="width:100%">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);border-radius:12px;padding:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <div style="font-size:13px;font-weight:700;color:#10B981">SPRINT REVIEW</div>
+              <div style="font-size:11px;background:rgba(16,185,129,0.2);color:#10B981;padding:3px 10px;border-radius:99px;font-weight:600">4h / 4w</div>
+            </div>
+            <div style="font-size:12px;color:#555;line-height:1.6" data-vi>👥 Scrum Team + Stakeholders<br>📦 Kiểm tra Increment<br>📋 Cập nhật Product Backlog<br>💡 Thu thập feedback</div>
+            <div style="font-size:12px;color:#555;line-height:1.6" data-ja>👥 スクラムチーム＋ステークホルダー<br>📦 インクリメント検査<br>📋 プロダクトバックログ更新<br>💡 フィードバック収集</div>
+            <div style="font-size:12px;color:#555;line-height:1.6" data-en>👥 Scrum Team + Stakeholders<br>📦 Inspect Increment<br>📋 Update Product Backlog<br>💡 Gather feedback</div>
+          </div>
+          <div style="background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.25);border-radius:12px;padding:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <div style="font-size:13px;font-weight:700;color:var(--scrum)">RETROSPECTIVE</div>
+              <div style="font-size:11px;background:rgba(249,115,22,0.2);color:var(--scrum);padding:3px 10px;border-radius:99px;font-weight:600">3h / 4w</div>
+            </div>
+            <div style="font-size:12px;color:#555;line-height:1.6" data-vi>👥 Scrum Team (internal)<br>✅ What went well?<br>⚠️ Problems encountered?<br>🚀 Actionable improvements</div>
+            <div style="font-size:12px;color:#555;line-height:1.6" data-ja>👥 スクラムチーム（内部）<br>✅ うまくいったこと<br>⚠️ 問題点<br>🚀 実行可能な改善策</div>
+            <div style="font-size:12px;color:#555;line-height:1.6" data-en>👥 Scrum Team (internal)<br>✅ What went well?<br>⚠️ Problems encountered?<br>🚀 Actionable improvements</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="video-row">
+    <a href="https://www.youtube.com/results?search_query=Sprint+Review+Retrospective+Scrum+tieng+viet" target="_blank" rel="noopener" class="video-link" data-vi>📺 Video Tiếng Việt: Sprint Review vs Retrospective</a>
+    <a href="https://www.youtube.com/results?search_query=スプリントレビュー+レトロスペクティブ+違い" target="_blank" rel="noopener" class="video-link" data-ja>📺 日本語動画：レビューとレトロスペクティブ</a>
+    <a href="https://www.youtube.com/results?search_query=Sprint+Review+Retrospective+difference+Scrum+2020" target="_blank" rel="noopener" class="video-link" data-en>📺 English: Review vs Retrospective</a>
+  </div>
+  <div class="pq-card">
+    <div class="pq-q" data-vi>❓ Sự kiện nào là sự kiện cuối cùng của Sprint?</div>
+    <div class="pq-q" data-ja>❓ スプリントの最後のイベントはどれか？</div>
+    <div class="pq-q" data-en>❓ Which event is the last event of the Sprint?</div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. Sprint Review</div>
+      <div class="pq-opt" data-correct="true">B. Sprint Retrospective</div>
+      <div class="pq-opt" data-correct="false">C. Daily Scrum</div>
+      <div class="pq-opt" data-correct="false">D. Sprint Planning</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M11: Scrum Artifacts & DoD -->
+<section id="m11" class="module-section bg-dark reveal">
+<div class="module-inner">
+  <div class="module-tag ph3"><span data-vi>Artifact</span><span data-ja>成果物</span><span data-en>Artifact</span></div>
+  <div class="module-number">11</div>
+  <h2 class="module-h2">
+    <span data-vi>Scrum Artifacts & Definition of Done</span>
+    <span data-ja>スクラム成果物とDoneの定義</span>
+    <span data-en>Scrum Artifacts &amp; Definition of Done</span>
+  </h2>
+  <div class="two-col-grid">
+    <div>
+      <div class="theory-block">
+        <p data-vi>Scrum có <strong>3 Artifacts</strong>, mỗi artifact có <strong>1 Commitment</strong> đi kèm để đo lường tiến độ và tăng tính minh bạch:</p>
+        <p data-ja>スクラムには<strong>3つのアーティファクト</strong>があり、それぞれに進捗測定と透明性向上のための<strong>コミットメント</strong>がある：</p>
+        <p data-en>Scrum has <strong>3 Artifacts</strong>, each with a <strong>Commitment</strong> to measure progress and increase transparency:</p>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(249,115,22,0.1);border-radius:8px;padding:10px 14px">
+            <span style="color:var(--scrum);font-weight:700;font-size:12px">Product Backlog</span>
+            <span style="color:var(--gray-400);font-size:11px">→ <strong style="color:var(--white)">Product Goal</strong></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(16,185,129,0.1);border-radius:8px;padding:10px 14px">
+            <span style="color:#10B981;font-weight:700;font-size:12px">Sprint Backlog</span>
+            <span style="color:var(--gray-400);font-size:11px">→ <strong style="color:var(--white)">Sprint Goal</strong></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(139,92,246,0.1);border-radius:8px;padding:10px 14px">
+            <span style="color:#8B5CF6;font-weight:700;font-size:12px">Increment</span>
+            <span style="color:var(--gray-400);font-size:11px">→ <strong style="color:var(--white)">Definition of Done</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="theory-block">
+        <p data-vi><strong>Definition of Done (DoD)</strong> là cam kết chính thức mô tả trạng thái của Increment khi đáp ứng các tiêu chuẩn chất lượng. Nếu PBI không đáp ứng DoD, <em>nó không thể được release hoặc trình bày tại Sprint Review</em>. DoD tạo ra tính minh bạch và được dùng bởi toàn bộ Scrum Team.</p>
+        <p data-ja><strong>Doneの定義（DoD）</strong>は品質基準を満たした際のインクリメントの状態を正式に説明するコミットメント。PBIがDoDを満たさない場合、<em>リリースもスプリントレビューでの提示もできない。</em>DoDは透明性を生み出し、スクラムチーム全体が使用する。</p>
+        <p data-en><strong>Definition of Done (DoD)</strong> is a formal commitment describing the state of the Increment when it meets quality standards. If a PBI doesn't meet DoD, <em>it cannot be released or presented at Sprint Review.</em> DoD creates transparency and is used by the entire Scrum Team.</p>
+      </div>
+      <div class="key-terms-row">
+        <span class="kt-pill">3 Artifacts</span>
+        <span class="kt-pill">3 Commitments</span>
+        <span class="kt-pill">Definition of Done</span>
+        <span class="kt-pill">Increment (usable)</span>
+        <span class="kt-pill">Transparency</span>
+      </div>
+    </div>
+    <div class="diagram-box">
+      <div style="width:100%">
+        <div style="text-align:center;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--gray-400);margin-bottom:14px">ARTIFACTS ↔ COMMITMENTS</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);border-radius:10px;padding:14px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+              <span style="font-size:20px">📋</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--scrum)">PRODUCT BACKLOG</div>
+                <div style="font-size:10px;color:var(--gray-400)" data-vi>Owned by: Product Owner</div>
+                <div style="font-size:10px;color:var(--gray-400)" data-ja>所有：プロダクトオーナー</div>
+                <div style="font-size:10px;color:var(--gray-400)" data-en>Owned by: Product Owner</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--gray-400);background:rgba(249,115,22,0.08);border-radius:6px;padding:6px 10px">
+              <span data-vi>Commitment: <strong style="color:var(--scrum)">Product Goal</strong></span>
+              <span data-ja>コミットメント：<strong style="color:var(--scrum)">プロダクトゴール</strong></span>
+              <span data-en>Commitment: <strong style="color:var(--scrum)">Product Goal</strong></span>
+            </div>
+          </div>
+          <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:14px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+              <span style="font-size:20px">📝</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#10B981">SPRINT BACKLOG</div>
+                <div style="font-size:10px;color:var(--gray-400)" data-vi>Owned by: Developers</div>
+                <div style="font-size:10px;color:var(--gray-400)" data-ja>所有：開発者</div>
+                <div style="font-size:10px;color:var(--gray-400)" data-en>Owned by: Developers</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--gray-400);background:rgba(16,185,129,0.08);border-radius:6px;padding:6px 10px">
+              <span data-vi>Commitment: <strong style="color:#10B981">Sprint Goal</strong></span>
+              <span data-ja>コミットメント：<strong style="color:#10B981">スプリントゴール</strong></span>
+              <span data-en>Commitment: <strong style="color:#10B981">Sprint Goal</strong></span>
+            </div>
+          </div>
+          <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:10px;padding:14px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+              <span style="font-size:20px">✅</span>
+              <div>
+                <div style="font-size:12px;font-weight:700;color:#8B5CF6">INCREMENT</div>
+                <div style="font-size:10px;color:var(--gray-400)" data-vi>Usable, additive, meets DoD</div>
+                <div style="font-size:10px;color:var(--gray-400)" data-ja>使用可能、加算的、DoDを満たす</div>
+                <div style="font-size:10px;color:var(--gray-400)" data-en>Usable, additive, meets DoD</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--gray-400);background:rgba(139,92,246,0.08);border-radius:6px;padding:6px 10px">
+              <span data-vi>Commitment: <strong style="color:#8B5CF6">Definition of Done</strong></span>
+              <span data-ja>コミットメント：<strong style="color:#8B5CF6">Doneの定義</strong></span>
+              <span data-en>Commitment: <strong style="color:#8B5CF6">Definition of Done</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="video-row">
+    <a href="https://www.youtube.com/results?search_query=Scrum+Artifacts+Definition+of+Done+tieng+viet" target="_blank" rel="noopener" class="video-link" data-vi>📺 Video Tiếng Việt: 3 Artifacts của Scrum</a>
+    <a href="https://www.youtube.com/results?search_query=スクラムアーティファクト+Doneの定義+解説" target="_blank" rel="noopener" class="video-link" data-ja>📺 日本語動画：スクラムアーティファクト</a>
+    <a href="https://www.youtube.com/results?search_query=Scrum+artifacts+commitments+Definition+of+Done+2020" target="_blank" rel="noopener" class="video-link" data-en>📺 English: Scrum Artifacts & DoD explained</a>
+  </div>
+  <div class="pq-card">
+    <div class="pq-q" data-vi>❓ Commitment của Increment là gì?</div>
+    <div class="pq-q" data-ja>❓ インクリメントのコミットメントは何か？</div>
+    <div class="pq-q" data-en>❓ What is the commitment of the Increment?</div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. Product Goal</div>
+      <div class="pq-opt" data-correct="false">B. Sprint Goal</div>
+      <div class="pq-opt" data-correct="true">C. Definition of Done</div>
+      <div class="pq-opt" data-correct="false">D. Sprint Backlog</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M12: Kanban with Scrum & Nexus -->
+<section id="m12" class="module-section bg-white reveal">
+<div class="module-inner">
+  <div class="module-tag ph3"><span data-vi>Mở rộng</span><span data-ja>拡張</span><span data-en>Scaling</span></div>
+  <div class="module-number">12</div>
+  <h2 class="module-h2" style="color:var(--black)">
+    <span data-vi>Kanban với Scrum & Nexus (Scaling)</span>
+    <span data-ja>ScrumとKanban・Nexus（スケーリング）</span>
+    <span data-en>Kanban with Scrum &amp; Nexus Scaling</span>
+  </h2>
+  <div class="two-col-grid">
+    <div>
+      <div class="theory-block" style="background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.08)">
+        <p data-vi><strong>Kanban with Scrum</strong>: Scrum.org định nghĩa Kanban như là một chiến lược bổ sung (complementary strategy), không phải thay thế Scrum. Khi kết hợp, team áp dụng các thực hành Kanban (WIP limits, Flow metrics) trong Sprint Scrum. Giúp trực quan hóa công việc và cải thiện flow.</p>
+        <p data-ja><strong>ScrumとKanban：</strong>Scrum.orgはKanbanを補完的な戦略（Scrumの代替ではない）として定義。組み合わせ時、チームはスクラムスプリント内でKanbanの実践（WIP制限、フローメトリクス）を適用。作業の可視化とフロー改善に役立つ。</p>
+        <p data-en><strong>Kanban with Scrum:</strong> Scrum.org defines Kanban as a complementary strategy, not a replacement for Scrum. When combined, teams apply Kanban practices (WIP limits, flow metrics) within Scrum Sprints. Helps visualize work and improve flow.</p>
+      </div>
+      <div class="theory-block" style="background:rgba(0,0,0,0.03);border-color:rgba(0,0,0,0.08)">
+        <p data-vi><strong>Nexus</strong> là framework scaling Scrum chính thức của Scrum.org — dành cho <strong>3–9 Scrum Teams</strong> làm việc trên cùng một sản phẩm. Thêm vào: <em>Nexus Integration Team</em> (NIT), <em>Nexus Sprint Planning/Review/Retrospective/Daily Scrum</em>. Mục tiêu: tạo ra một <strong>Integrated Increment</strong> mỗi Sprint.</p>
+        <p data-ja><strong>Nexus</strong>はScrum.orgの公式スクラムスケーリングフレームワーク——同一製品に取り組む<strong>3〜9スクラムチーム</strong>向け。追加要素：<em>Nexusインテグレーションチーム（NIT）</em>、<em>NexusスプリントPlanning/Review/Retrospective/Daily Scrum</em>。目標：各スプリントで<strong>統合インクリメント</strong>を作成。</p>
+        <p data-en><strong>Nexus</strong> is Scrum.org's official Scrum scaling framework — for <strong>3–9 Scrum Teams</strong> working on the same product. Adds: <em>Nexus Integration Team (NIT)</em>, <em>Nexus Sprint Planning/Review/Retrospective/Daily Scrum</em>. Goal: produce one <strong>Integrated Increment</strong> per Sprint.</p>
+      </div>
+      <div class="key-terms-row">
+        <span class="kt-pill" style="background:rgba(79,70,229,0.15);color:#4F46E5;border-color:rgba(79,70,229,0.3)">Kanban (complementary)</span>
+        <span class="kt-pill" style="background:rgba(79,70,229,0.15);color:#4F46E5;border-color:rgba(79,70,229,0.3)">WIP Limits</span>
+        <span class="kt-pill" style="background:rgba(79,70,229,0.15);color:#4F46E5;border-color:rgba(79,70,229,0.3)">Nexus (3-9 teams)</span>
+        <span class="kt-pill" style="background:rgba(79,70,229,0.15);color:#4F46E5;border-color:rgba(79,70,229,0.3)">NIT</span>
+        <span class="kt-pill" style="background:rgba(79,70,229,0.15);color:#4F46E5;border-color:rgba(79,70,229,0.3)">Integrated Increment</span>
+      </div>
+    </div>
+    <div class="diagram-box" style="background:rgba(0,0,0,0.03)">
+      <div style="width:100%">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--black);margin-bottom:14px;text-align:center">NEXUS STRUCTURE (3–9 Teams)</div>
+        <div style="background:rgba(79,70,229,0.1);border:1px solid rgba(79,70,229,0.25);border-radius:10px;padding:14px;margin-bottom:10px;text-align:center">
+          <div style="font-size:12px;font-weight:700;color:#4F46E5;margin-bottom:4px">NEXUS INTEGRATION TEAM</div>
+          <div style="font-size:11px;color:#555" data-vi>1 PO + SM + Integrators · Giải quyết phụ thuộc</div>
+          <div style="font-size:11px;color:#555" data-ja>PO1名＋SM＋インテグレーター · 依存関係の解決</div>
+          <div style="font-size:11px;color:#555" data-en>1 PO + SM + Integrators · Resolve dependencies</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px">
+          <div style="flex:1;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);border-radius:8px;padding:10px;text-align:center;font-size:10px;color:var(--scrum);font-weight:600">Scrum Team 1</div>
+          <div style="flex:1;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);border-radius:8px;padding:10px;text-align:center;font-size:10px;color:var(--scrum);font-weight:600">Scrum Team 2</div>
+          <div style="flex:1;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);border-radius:8px;padding:10px;text-align:center;font-size:10px;color:var(--scrum);font-weight:600">...Team N</div>
+        </div>
+        <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:12px;font-weight:700;color:#10B981;margin-bottom:2px">INTEGRATED INCREMENT</div>
+          <div style="font-size:11px;color:#555" data-vi>Mỗi Sprint · Sẵn sàng release</div>
+          <div style="font-size:11px;color:#555" data-ja>各スプリント · リリース可能</div>
+          <div style="font-size:11px;color:#555" data-en>Each Sprint · Ready to release</div>
+        </div>
+        <div style="margin-top:10px;background:rgba(6,182,212,0.08);border:1px solid rgba(6,182,212,0.2);border-radius:8px;padding:10px;text-align:center">
+          <div style="font-size:11px;font-weight:600;color:#06B6D4;margin-bottom:4px">KANBAN WITH SCRUM</div>
+          <div style="font-size:11px;color:#555" data-vi>WIP Limits + Flow Metrics trong Sprint</div>
+          <div style="font-size:11px;color:#555" data-ja>スプリント内のWIP制限＋フローメトリクス</div>
+          <div style="font-size:11px;color:#555" data-en>WIP Limits + Flow Metrics within Sprint</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="video-row">
+    <a href="https://www.youtube.com/results?search_query=Kanban+vs+Scrum+ket+hop+tieng+viet" target="_blank" rel="noopener" class="video-link" data-vi>📺 Video Tiếng Việt: Kanban kết hợp Scrum</a>
+    <a href="https://www.youtube.com/results?search_query=Nexusフレームワーク+スクラムスケーリング+解説" target="_blank" rel="noopener" class="video-link" data-ja>📺 日本語動画：Nexusスケーリング</a>
+    <a href="https://www.youtube.com/results?search_query=Nexus+scaling+Scrum+framework+explained" target="_blank" rel="noopener" class="video-link" data-en>📺 English: Nexus Scrum scaling framework</a>
+  </div>
+  <div class="pq-card">
+    <div class="pq-q" data-vi>❓ Nexus framework được thiết kế cho bao nhiêu Scrum Teams?</div>
+    <div class="pq-q" data-ja>❓ Nexusフレームワークはいくつのスクラムチームのためのものか？</div>
+    <div class="pq-q" data-en>❓ How many Scrum Teams is the Nexus framework designed for?</div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. 1–3 teams</div>
+      <div class="pq-opt" data-correct="true">B. 3–9 teams</div>
+      <div class="pq-opt" data-correct="false">C. 5–15 teams</div>
+      <div class="pq-opt" data-correct="false">D. 10–20 teams</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- M13: PSM I Exam Strategy -->
+<section id="m13" class="module-section bg-dark reveal">
+<div class="module-inner">
+  <div class="module-tag ph3"><span data-vi>Ôn thi</span><span data-ja>試験対策</span><span data-en>Exam Prep</span></div>
+  <div class="module-number">13</div>
+  <h2 class="module-h2">
+    <span data-vi>Chiến lược ôn thi PSM I</span>
+    <span data-ja>PSM I試験戦略</span>
+    <span data-en>PSM I Exam Strategy &amp; Tips</span>
+  </h2>
+  <div class="two-col-grid">
+    <div>
+      <div class="theory-block">
+        <p data-vi><strong>Scrum Guide 2020 là nguồn tham khảo DUY NHẤT</strong> cho PSM I. Đọc kỹ ít nhất 3 lần. Đề thi 80 câu, 60 phút — trung bình 45 giây/câu. Yêu cầu pass: <strong>85%</strong> (68/80 câu đúng). Đây là kỳ thi mở (open internet) nhưng thời gian rất ít để tra cứu.</p>
+        <p data-ja><strong>Scrum Guide 2020が唯一の参照資料</strong>。最低3回精読すること。試験：80問60分——平均45秒/問。合格基準：<strong>85%</strong>（80問中68問正解）。オープンインターネット試験だが調べる時間はほとんどない。</p>
+        <p data-en><strong>Scrum Guide 2020 is the ONLY reference</strong> for PSM I. Read it at least 3 times. Exam: 80 questions, 60 minutes — average 45 seconds/question. Pass score: <strong>85%</strong> (68/80 correct). It's open internet but there's almost no time to look things up.</p>
+      </div>
+      <div class="key-terms-row">
+        <span class="kt-pill">Scrum Guide 2020 only</span>
+        <span class="kt-pill">80Q / 60min / 85% pass</span>
+        <span class="kt-pill">Open internet (no time)</span>
+        <span class="kt-pill">$150 fee</span>
+        <span class="kt-pill">No expiry</span>
+      </div>
+    </div>
+    <div>
+      <div class="theory-block">
+        <p data-vi><strong>4 tuần luyện thi:</strong></p>
+        <p data-ja><strong>4週間学習プラン：</strong></p>
+        <p data-en><strong>4-Week Study Plan:</strong></p>
+        <div class="timeline-bar">
+          <div class="tl-step">
+            <div class="tl-num" style="background:var(--scrum)">1</div>
+            <div class="tl-text" data-vi><strong>Tuần 1</strong><br>Đọc Scrum Guide 2020 lần 1, ghi chép thuật ngữ</div>
+            <div class="tl-text" data-ja><strong>第1週</strong><br>Scrum Guide 2020を1回目精読、用語メモ</div>
+            <div class="tl-text" data-en><strong>Week 1</strong><br>Read Scrum Guide 2020 (1st pass), note all terms</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-num" style="background:#10B981">2</div>
+            <div class="tl-text" data-vi><strong>Tuần 2</strong><br>Đọc lần 2 tập trung: timebox, roles, artifacts, events</div>
+            <div class="tl-text" data-ja><strong>第2週</strong><br>2回目精読：タイムボックス・役割・成果物・イベント</div>
+            <div class="tl-text" data-en><strong>Week 2</strong><br>2nd focused read: timeboxes, roles, artifacts, events</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-num" style="background:#8B5CF6">3</div>
+            <div class="tl-text" data-vi><strong>Tuần 3</strong><br>Làm 200+ câu hỏi thực hành, xem lại sai</div>
+            <div class="tl-text" data-ja><strong>第3週</strong><br>200問以上の練習問題、誤答復習</div>
+            <div class="tl-text" data-en><strong>Week 3</strong><br>200+ practice questions, review all wrong answers</div>
+          </div>
+          <div class="tl-step">
+            <div class="tl-num" style="background:#F59E0B">4</div>
+            <div class="tl-text" data-vi><strong>Tuần 4</strong><br>Mock exam (đạt ≥90%), đăng ký thi, chinh phục!</div>
+            <div class="tl-text" data-ja><strong>第4週</strong><br>模擬試験（90%以上）、受験登録、合格！</div>
+            <div class="tl-text" data-en><strong>Week 4</strong><br>Mock exams (≥90%), register and take the exam!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-size:16px;font-weight:700;color:var(--white);margin:40px 0 20px;letter-spacing:.05em">
+    <span data-vi>⚠️ 8 Bẫy thường gặp trong đề thi PSM I</span>
+    <span data-ja>⚠️ PSM I試験でよくある8つの落とし穴</span>
+    <span data-en>⚠️ 8 Common PSM I Exam Traps</span>
+  </h3>
+  <div class="traps-grid">
+    <div class="trap-card">
+      <div class="trap-num">01</div>
+      <div class="trap-title" data-vi>SM không phải manager</div>
+      <div class="trap-title" data-ja>SMはマネージャーではない</div>
+      <div class="trap-title" data-en>SM is not a manager</div>
+      <div class="trap-body" data-vi>SM không quản lý Developers, không phân công task. SM là servant-leader.</div>
+      <div class="trap-body" data-ja>SMは開発者を管理せず、タスクを割り振らない。サーバントリーダー。</div>
+      <div class="trap-body" data-en>SM doesn't manage Developers or assign tasks. SM is a servant-leader.</div>
+    </div>
+    <div class="trap-card">
+      <div class="trap-num">02</div>
+      <div class="trap-title" data-vi>Sprint Goal không thay đổi</div>
+      <div class="trap-title" data-ja>スプリントゴールは変更不可</div>
+      <div class="trap-title" data-en>Sprint Goal cannot change</div>
+      <div class="trap-body" data-vi>Trong Sprint, Sprint Goal là cố định. Scope có thể điều chỉnh với PO, nhưng Goal không đổi.</div>
+      <div class="trap-body" data-ja>スプリント中、スプリントゴールは固定。スコープはPOと調整可能だがゴールは変わらない。</div>
+      <div class="trap-body" data-en>During a Sprint, the Sprint Goal is fixed. Scope can be clarified with PO but Goal doesn't change.</div>
+    </div>
+    <div class="trap-card">
+      <div class="trap-num">03</div>
+      <div class="trap-title" data-vi>Chỉ PO mới hủy Sprint</div>
+      <div class="trap-title" data-ja>スプリントをキャンセルできるのはPOのみ</div>
+      <div class="trap-title" data-en>Only PO can cancel Sprint</div>
+      <div class="trap-body" data-vi>Scrum Master, Developers, hay stakeholders không thể hủy Sprint.</div>
+      <div class="trap-body" data-ja>SM、開発者、ステークホルダーはスプリントをキャンセルできない。</div>
+      <div class="trap-body" data-en>Scrum Master, Developers, or stakeholders cannot cancel a Sprint.</div>
+    </div>
+    <div class="trap-card">
+      <div class="trap-num">04</div>
+      <div class="trap-title" data-vi>Daily Scrum là của Developers</div>
+      <div class="trap-title" data-ja>デイリースクラムは開発者のもの</div>
+      <div class="trap-title" data-en>Daily Scrum is for Developers</div>
+      <div class="trap-body" data-vi>PO và SM không bắt buộc tham dự. Developers tự tổ chức.</div>
+      <div class="trap-body" data-ja>POとSMの参加は必須でない。開発者が自律的に運営。</div>
+      <div class="trap-body" data-en>PO and SM don't have to attend. Developers self-organize.</div>
+    </div>
+    <div class="trap-card">
+      <div class="trap-num">05</div>
+      <div class="trap-title" data-vi>Retro sau Review, không phải trước</div>
+      <div class="trap-title" data-ja>レトロはレビューの後、前ではない</div>
+      <div class="trap-title" data-en>Retro comes after Review</div>
+      <div class="trap-body" data-vi>Thứ tự: Planning → Daily → Review → Retrospective. Retro là sự kiện CUỐI Sprint.</div>
+      <div class="trap-body" data-ja>順序：プランニング→デイリー→レビュー→レトロ。レトロはスプリント最後のイベント。</div>
+      <div class="trap-body" data-en>Order: Planning → Daily → Review → Retrospective. Retro is the LAST Sprint event.</div>
+    </div>
+    <div class="trap-card">
+      <div class="trap-num">06</div>
+      <div class="trap-title" data-vi>Increment phải đáp ứng DoD</div>
+      <div class="trap-title" data-ja>インクリメントはDoDを満たす必要</div>
+      <div class="trap-title" data-en>Increment must meet DoD</div>
+      <div class="trap-body" data-vi>Nếu không đáp ứng DoD, PBI không được coi là "Done" dù đã code xong.</div>
+      <div class="trap-body" data-ja>DoDを満たさなければ、コードが完成してもPBIは「Done」とみなせない。</div>
+      <div class="trap-body" data-en>If DoD isn't met, a PBI isn't "Done" even if code is complete.</div>
+    </div>
+    <div class="trap-card">
+      <div class="trap-num">07</div>
+      <div class="trap-title" data-vi>Scrum Team = PO + SM + Devs</div>
+      <div class="trap-title" data-ja>スクラムチーム＝PO＋SM＋開発者</div>
+      <div class="trap-title" data-en>Scrum Team = PO + SM + Devs</div>
+      <div class="trap-body" data-vi>≤ 10 người. Không có "Development Team" riêng biệt — chỉ có "Developers" (Scrum Guide 2020).</div>
+      <div class="trap-body" data-ja>10名以下。「開発チーム」という独立概念はない——「開発者」のみ（Scrum Guide 2020）。</div>
+      <div class="trap-body" data-en>≤ 10 people. No separate "Development Team" — only "Developers" in Scrum Guide 2020.</div>
+    </div>
+    <div class="trap-card">
+      <div class="trap-num">08</div>
+      <div class="trap-title" data-vi>Scrum Guide là nguồn duy nhất</div>
+      <div class="trap-title" data-ja>Scrum Guideが唯一の根拠</div>
+      <div class="trap-title" data-en>Scrum Guide is the only source</div>
+      <div class="trap-body" data-vi>Nếu câu hỏi mâu thuẫn với thực tế dự án nhưng đúng với Scrum Guide → chọn Scrum Guide.</div>
+      <div class="trap-body" data-ja>現場と矛盾してもScrum Guideが正しければ→Scrum Guideを選ぶ。</div>
+      <div class="trap-body" data-en>If a question conflicts with real-world practice but aligns with Scrum Guide → choose Scrum Guide.</div>
+    </div>
+  </div>
+
+  <div class="video-row" style="margin-top:32px">
+    <a href="https://www.youtube.com/results?search_query=PSM+I+on+thi+chien+luoc+tieng+viet" target="_blank" rel="noopener" class="video-link" data-vi>📺 Video Tiếng Việt: Chiến lược thi PSM I</a>
+    <a href="https://www.youtube.com/results?search_query=PSM+I試験対策+スクラムガイド2020+攻略" target="_blank" rel="noopener" class="video-link" data-ja>📺 日本語動画：PSM I試験攻略法</a>
+    <a href="https://www.youtube.com/results?search_query=PSM+I+exam+tips+Scrum+Guide+2020+pass+first+try" target="_blank" rel="noopener" class="video-link" data-en>📺 English: How to pass PSM I first try</a>
+  </div>
+  <div class="pq-card">
+    <div class="pq-q" data-vi>❓ Sprint Retrospective timebox cho Sprint 4 tuần là bao nhiêu?</div>
+    <div class="pq-q" data-ja>❓ 4週間スプリントのスプリントレトロスペクティブのタイムボックスは？</div>
+    <div class="pq-q" data-en>❓ What is the timebox for Sprint Retrospective for a 4-week Sprint?</div>
+    <div class="pq-opts">
+      <div class="pq-opt" data-correct="false">A. 4 giờ</div>
+      <div class="pq-opt" data-correct="false">B. 1 giờ</div>
+      <div class="pq-opt" data-correct="true">C. 3 giờ</div>
+      <div class="pq-opt" data-correct="false">D. 2 giờ</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="cta-section">
+  <h2 class="cta-h2 reveal"><span data-vi>Sẵn sàng thi PSM I?</span><span data-ja>PSM I試験の準備はできた？</span><span data-en>Ready for PSM I?</span></h2>
+  <p class="cta-sub reveal d1">
+    <span data-vi>Bạn đã học xong 13 module PSM I. Đăng ký thi tại Scrum.org và chinh phục chứng chỉ Agile đầu tiên!</span>
+    <span data-ja>PSM Iの13モジュールを完了。Scrum.orgで受験登録して最初のアジャイル資格を取得しよう！</span>
+    <span data-en>You've completed all 13 PSM I modules. Register at Scrum.org and earn your first Agile certification!</span>
+  </p>
+  <a href="https://www.scrum.org/professional-scrum-master-i-certification" target="_blank" rel="noopener" class="cta-btn reveal d2">
+    <span data-vi>Đăng ký thi tại Scrum.org →</span>
+    <span data-ja>Scrum.orgで受験登録 →</span>
+    <span data-en>Register at Scrum.org →</span>
+  </a>
+</section>
+
+<footer>
+  <span class="footer-logo">PM Path</span>
+  <span class="footer-byline">by DynhNC5</span>
+  <div class="footer-links">
+    <a href="../index.html" data-vi>Trang chủ</a>
+    <a href="../index.html" data-ja>ホーム</a>
+    <a href="../index.html" data-en>Home</a>
+    <a href="../certifications/capm.html" data-vi>CAPM</a>
+    <a href="../certifications/capm.html" data-ja>CAPM</a>
+    <a href="../certifications/capm.html" data-en>CAPM</a>
+    <a href="#m01" data-vi>Bắt đầu học</a>
+    <a href="#m01" data-ja>学習開始</a>
+    <a href="#m01" data-en>Start Learning</a>
+  </div>
+  <div class="footer-copy">© 2026 <a href="mailto:DynhNC5@gmail.com">DynhNC5@gmail.com</a> · PM Path — <span data-vi>Được xây dựng cho người Việt chinh phục PM</span><span data-ja>PMを目指すベトナム人のために</span><span data-en>Built for learners on the PM journey</span></div>
+</footer>
+
+<script>
+function setLang(lang){
+  document.body.classList.remove('lang-ja','lang-en');
+  if(lang!=='vi') document.body.classList.add('lang-'+lang);
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  localStorage.setItem('pm-path-lang',lang);
+}
+setLang(localStorage.getItem('pm-path-lang')||'vi');
+const _s=document.querySelectorAll('.module-section[id]'),_n=document.querySelectorAll('.module-nav-item');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)_n.forEach(i=>i.classList.toggle('active',i.getAttribute('href')==='#'+e.target.id))}),{threshold:0.25,rootMargin:'-130px 0px -45% 0px'}).observe||_s.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)_n.forEach(i=>i.classList.toggle('active',i.getAttribute('href')==='#'+e.target.id))}),{threshold:0.25,rootMargin:'-130px 0px -45% 0px'}).observe(s));
+const _o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)_n.forEach(i=>i.classList.toggle('active',i.getAttribute('href')==='#'+e.target.id))}),{threshold:0.25,rootMargin:'-130px 0px -45% 0px'});
+_s.forEach(s=>_o.observe(s));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:0.08}).observe||document.querySelectorAll('.reveal').forEach(el=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:0.08}).observe(el));
+const _r=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>_r.observe(el));
+document.querySelectorAll('.pq-opt').forEach(o=>o.addEventListener('click',function(){
+  const c=this.closest('.pq-card');
+  if(c.classList.contains('answered'))return;
+  c.classList.add('answered');
+  const ok=this.dataset.correct==='true';
+  this.classList.add(ok?'correct':'wrong');
+  if(!ok)c.querySelector('[data-correct="true"]').classList.add('correct');
+}));
+</script>
+</body>
+</html>
